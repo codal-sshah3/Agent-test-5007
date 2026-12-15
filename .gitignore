@@ -1,0 +1,9 @@
+BC2-*.zip
+assets/dist
+node_modules
+secrets.stencil.json
+node_modules/*
+.DS_Store
+Bisco*.zip
+.claude
+.workflow-logs/

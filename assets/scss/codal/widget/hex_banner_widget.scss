@@ -1,0 +1,86 @@
+.section-hex-banner{
+  min-height: 34.5rem;
+  border-radius: .4rem;
+  overflow: hidden;
+  position: relative;
+  @include breakpoint-down(mobile) {
+    display: flex;
+	  flex-direction: column;
+	}
+  &[data-bg-none]{
+    min-height: max-content;
+    .section-hex-banner-wrapper{
+      @include breakpoint-down(mobile) {
+        padding: 3.2rem 1.8rem;
+      }
+    }
+  }
+  .section-hex-banner-wrapper{
+    padding: 6.4rem;
+    z-index: 2;
+    @include breakpoint-down(mobile) {
+      padding: 3.2rem 1.8rem 0;
+    }
+    &.content-center{
+      text-align: center;
+    }
+    &.content-right{
+      text-align: right;
+    }
+    .hex-banner-title-1{
+      font-family: stencilFontFamily(gothic), sans-serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 140%;
+      margin: 0;
+    }
+    .hex-banner-title-2{
+      font-family: stencilFontFamily(gothic), sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 140%;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .description{
+      font-family: "Open Sans";
+      font-size: 1.5rem;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      margin: 2rem 0 0 0;
+    }
+    .button-primary{
+      background-color: #fff;
+      color:#231F20;
+      margin: 4rem 0 0 0;
+      @include breakpoint-down(mobile) {
+        max-width: max-content;
+        margin: 2.4rem 0 0 0;
+      }
+      &:hover svg path{
+        fill: #0079c1;
+      }
+    }
+  }
+  .svg-bg{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin-top: auto;
+    @include breakpoint-down(mobile) {
+      position: initial;
+      max-width: 27.0rem;
+      margin-left: auto;
+      height: 26.6rem;
+      margin-bottom: -1.5rem;
+    }
+    &.svg-multiple{
+      @include breakpoint-down(mobile) {
+        max-width: 100%;
+        margin-bottom: -2rem;
+        margin-top: -5rem;
+      }
+    }
+  }
+}

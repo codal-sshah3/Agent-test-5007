@@ -1,0 +1,126 @@
+.slider {
+	--slider-progress: -100%;
+	&.slider-a {
+	  @include breakpoint-down(tablet) {
+		.slick-track {
+		  width: 100% !important;
+		}
+		.slider__slide{
+			width:100%;
+			min-width:100%;
+		}
+	  }
+	}
+	.product__image {
+		margin:0;
+	  }
+	&.slider-articles {
+	  .slider__slides {
+		margin-bottom: 6rem;
+	  }
+	  .slider__actions {
+		display: flex;
+		align-items: center;
+		margin: 0;
+		gap: 0.9rem;
+		justify-content: flex-start;
+		gap: 2rem;
+		margin-bottom: 2.2rem;
+	  }
+	}
+  
+	.slider__slide {
+	  height: 100%;
+	}
+  
+	.slick-track {
+	  display: flex !important;
+	  transition-duration: 300ms;
+	}
+  
+	.slick-slide {
+	  height: inherit !important;
+	}
+  
+	.slick-slide > div {
+	  height: 100%;
+	}
+	.slider__actions {
+	  display: flex;
+	  align-items: center;
+	  gap: 2rem;
+	  margin-bottom: 2.2rem;
+	}
+	.slider__actions--mobile {
+	  display: none;
+  
+	  @include breakpoint-down(tablet) {
+		display: flex;
+		margin-top: 2rem;
+	  }
+	}
+  
+	.slick-list {
+	  overflow: hidden;
+	}
+  
+	.slider__next,
+	.slider__prev {
+	  display: inline-block;
+	  border: none;
+	  border-radius: 100%;
+	  width: 4.4rem;
+	  height: 4.4rem;
+	  background-color: #f1f1f1;
+	  display: flex;
+	  align-items: center;
+	  justify-content: center;
+	  color: #231f20;
+	  transition: color stencilString('t-duration') ease-in-out;
+  
+	  &:hover {
+		color: stencilColor('c-primary-blue-light');
+	  }
+	}
+  
+	.hidden-tablet {
+	  @include breakpoint-down(tablet) {
+		display: none;
+	  }
+	}
+  
+	.slick-disabled {
+	  pointer-events: none;
+	  opacity: 0.5;
+	}
+  
+	.slider__prev {
+	  transform: rotate(180deg);
+	}
+  
+	.slider__slides {
+	  margin: 0 -1rem;
+	}
+  
+	.slider__slide {
+	  padding: 0 1rem;
+	}
+	.slider__progress {
+	  margin-left: 4rem;
+	  height: 0.2rem;
+	  background-color: #e6ecef;
+	  flex: 1;
+	  overflow: hidden;
+  
+	  @include breakpoint-down(mobile) {
+		margin-left: 0;
+	  }
+	}
+
+	.slider__progress-inner {
+	  background-color: stencilColor('c-primary-blue-light');
+	  height: 100%;
+	  transform: translateX( var(--slider-progress) );
+	  transition: transform stencilString('t-duration') ease-in-out;
+	}
+  }  

@@ -1,0 +1,218 @@
+/* ------------------------------------------------------------ *\
+	tab
+\* ------------------------------------------------------------ */
+$tabsCount: var(--tabsCount);
+$dnum: var(--dnum);
+$tabWidth : var(--tabWidth);
+
+.section-tabs{
+  padding: 9rem 0;
+}
+.tab {
+  display: none;
+  gap: 6rem;
+  border: unset;
+
+  @include breakpoint-down(tablet) {
+    gap: 2rem;
+  }
+
+  .tab__col--size1 {
+    width: 52.5rem;
+    max-width: 52.5rem;
+    margin-top: 0.4rem;
+
+    @include breakpoint-down(tablet) {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 1.6rem;
+      margin-top: 0;
+    }
+    @include breakpoint-down(small-desktop) {
+      max-width: 40rem;
+    }
+  }
+  .tab__col--size2 {
+    flex: 1;
+    @include breakpoint-down(tablet) {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  &.is-current {
+    display: flex;
+    @include breakpoint-down(tablet) {
+      flex-wrap: wrap;
+    }
+  }
+
+  .title-multi {
+    margin: 0px;
+    font-size: 3.2rem;
+    @include breakpoint-down(tablet){
+    font-size: 2.5rem;
+    }
+    font-weight: 300;
+    line-height: 1.2;
+    color: #231f20;
+  }
+
+  .title-multi strong {
+    text-transform: uppercase;
+    display: block;
+    font-weight: 800;
+    color: stencilColor('c-primary-blue-light');
+    margin-top: 0.5rem;
+  }
+
+  .tab__wrapper {
+    padding: 3.2rem;
+    background: #f8f8f8;
+    &:empty{
+      background:transparent;
+    }
+  }
+}
+
+.tabs {
+  .tabs__head {
+    margin-bottom: 8rem;
+
+    @include breakpoint-down(mobile) {
+      margin-bottom: 6.5rem;
+    }
+    border: unset;
+  }
+
+  .tabs__nav ul {
+	display: inline-flex;
+  position: relative;
+
+    list-style-type: none;
+    gap: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #231f20;
+    margin: 0;
+  }
+  .tabs__nav {
+    position: relative;
+  }
+  .tabs__nav > ul > li > a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    transition: color stencilString('t-duration') ease-in-out;
+    //width: 10rem;
+
+    &:hover {
+      color: stencilColor('c-primary-blue-light');
+    }
+
+  }
+  .tabs__nav{
+  &:after { 
+    content: "";
+    position: absolute;
+    bottom: 0;
+    min-width: 100%;
+    margin: 0;
+    height: 0.2rem;
+    top: calc(100% + 1.8rem);
+    left: 0 ;
+    background-color: #E6F2F9;
+  }}
+  .tabs__nav > ul li {
+	  //width:10rem; 
+    text-align:center;
+	&:last-child {
+      a {
+		    width:100%;
+        &:before {
+          content: "";
+          position: absolute;
+          z-index: 9;
+          bottom: 0;
+          left: 0 !important;
+          min-width: 3rem;
+          height: 0.2rem;
+          top: calc(100% + 1.8rem);
+          background-color: stencilColor('c-primary-blue-light');
+          transition: transform 0.3s;
+        }
+      }
+    }
+    @for $i from 1 through 5 {
+      &:nth-of-type(#{$i}).is-current ~ li:last-child,
+      &:nth-of-type(#{$i}).is-current:last-child {
+        a {
+          &:before {
+            min-width: #{$tabWidth};
+            transform: translate3d(#{$dnum},0,0);
+
+          }
+        }
+      }
+    }
+  }
+  border: unset;
+}
+
+.subscribe {
+  .subscribe__terms {
+    font-size: 1.2rem;
+
+    @include breakpoint-down(mobile) {
+      // margin-bottom: 4rem;
+    }
+  }
+  .subscribe__controls {
+  position: relative;
+  display: flex;
+  margin-bottom: 4rem;
+  min-height: 7.1rem;
+}
+  .subscribe__field {
+    display: block;
+    width: 100%;
+    //height: 7.2rem;
+    background-color: stencilColor('c-white');
+    color: stencilColor('c-base');
+    padding: 0 16rem 0 0;
+    border: none;
+    background-color: #f8f8f8;
+    border-bottom: 0.2rem solid #707170;
+
+    @include breakpoint-down(mobile) {
+      height: 3.9rem;
+      padding: 0 0 0 0.9rem;
+    }
+  }
+  button {
+    border: none;
+    position: absolute;
+    right: 0;
+    top: 1.2rem;
+    z-index: 10;
+    color: stencilColor('c-white');
+    border: none;
+    background-color: stencilColor('c-primary-blue-light');
+    @include breakpoint-down(mobile) {
+    display:none;
+    }
+    svg{
+      fill: #fff;
+    }
+  }
+  .subscribe__terms + button{
+    position: relative;
+  }
+  .subscribe__btn-mobile {
+    display: none;
+
+    @include breakpoint-down(mobile) {
+      display: inline-flex;
+    }
+  }
+}

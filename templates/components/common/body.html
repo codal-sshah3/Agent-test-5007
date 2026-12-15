@@ -1,0 +1,21 @@
+<div 
+    class="body" 
+    id="main-content"       
+    data-currency-code="{{currency_selector.active_currency_code}}"
+
+    {{#JSONparse (JSONstringify (last breadcrumbs))}}
+        {{#if (occurrences (dashcase this.url) "ask-the-experts") ">" "0"}}
+            data-page="ask-the-experts"
+        {{else}}
+            data-page="{{#if ../page.title}}{{dashcase ../page.title}}{{else}}{{dashcase ../template_file}}{{/if}}"
+        {{/if}}
+    {{/JSONparse}}
+>
+
+    {{#block "hero"}} {{/block}}
+    <div class="container">
+        {{#block "page"}} {{/block}}
+    </div>
+    {{> components/common/modal/modal}}
+    {{> components/common/alert/alert-modal}}
+</div>

@@ -1,0 +1,41 @@
+ul.list-links {
+	li~li {
+		margin-top: 1.6rem;
+	}
+	> li > a {
+		display: inline-block;
+		text-decoration: none;
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+	list-style-type: none;
+	color: #231f20;
+	font-weight: 400;
+	margin-left: 0px;
+	font-size: 1.4rem;
+}
+.btn-arrow {
+	display: inline-flex;
+	vertical-align: middle;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	text-decoration: none;
+	appearance: none;
+	font-weight: 400;
+	position: relative;
+	padding-right: 3rem;
+	color: stencilColor('c-black');
+	&:hover{
+		color: stencilColor('c-primary-blue-light') !important;
+	}
+	i {
+		position: absolute;
+		right: 0;
+		top: 0;
+		height: 1.5rem;
+		width: 1.5rem;
+		margin-top: .2rem;
+	}
+}

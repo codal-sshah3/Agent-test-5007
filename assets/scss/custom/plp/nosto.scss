@@ -1,0 +1,90 @@
+#main-content[data-page="pages-category"] {
+    .nosto-serp-content{
+        .ns-serp{
+            select {
+            text-align: left;
+            
+            & ~ select {
+              text-align: initial;
+            }
+          }
+        }
+    }
+}
+.section-products-slider3{
+  > .shell{
+    @include breakpoint-down(mobile) {
+      padding-inline: 0;
+    }
+    .section__bar{
+      padding-inline: 1.8rem;
+      
+      .section__label{
+        margin-bottom: 2rem;
+      }
+    }
+    .section__content{
+      .shell{
+        @include breakpoint-down(mobile) {
+          padding-right: 0;
+        }
+        .slider.slider-products-defa.section__slider{
+          margin-bottom: unset;
+          .slider__slides{
+            margin-inline: -0.8rem; 
+            margin-bottom: 4rem;
+            width: auto;
+            .slick-slide{
+              padding: 0 1rem;
+              @include breakpoint-down(mobile) {
+                padding: 0 0.8rem;
+              }
+            }
+            .product__image{
+              margin-bottom: 2rem;
+              img {
+                object-fit: contain;
+                aspect-ratio: 1/1;
+              }
+            }
+            .product__entry{
+              h6{
+                font-size: 1.6rem;
+                letter-spacing: 0;
+                margin-bottom: 0.8rem;
+                line-height: 130%;
+                @include breakpoint-down(mobile) {
+                  font-size: 1.4rem;
+                }
+              }
+              p {
+                font-size: 1.4rem;
+                line-height: 130%;
+                margin-bottom: 2rem;
+                @include breakpoint-down(mobile) {
+                  line-height: 150%;
+                }
+              }
+            }
+          }
+          .slider__actions {
+            @include breakpoint-down(mobile) {
+              padding-right: 1.8rem;
+            }
+            .slider__prev,
+            .slider__next {
+              @include breakpoint-down(mobile) {
+                display: none;
+              }
+            }
+          }
+        }
+        &:has(> a){
+          @include breakpoint-down(mobile) {
+            padding-right: 1.8rem;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<a href="#main-content" class="skip-to-main-link">{{lang 'header.skip_to_main'}}</a>
+{{#if banners.top}}
+<div class="banners" data-banner-location="top">
+    {{#each (limit banners.top_metadata 1)}}
+    <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-banner-id="{{this.banner-name}}">
+        <div data-event-type="promotion-click">
+            {{{this.content}}}
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{/if}}
+<header class="header">
+   <div class="shell">
+      <div class="header__bar">
+         {{region name="promo_banner--global"}}
+         <nav class="nav-secondary hidden-xs">
+            {{region name="link_list--global"}}</nav>
+      </div>
+
+      <div class="header__inner">
+         <div class="header__wrapper">
+            {{> components/common/store-logo}}
+            {{> components/custom/nav}}
+            
+         </div><!-- /.header__wrapper -->
+
+         <div class="header__aside">
+            <div class="search header__search" data-search="quickSearch" data-prevent-quick-search-close>
+               <form method="get" action="{{urls.search}}" role="search" data-quick-search-form data-url="{{urls.search}}">
+                  <label for="search__field" class="is-srOnly">Search</label>
+                  <input
+                     id="search__field"
+                     name="search_query"
+                     data-search-quick
+                     type="search"
+                     class="search__field"
+                     placeholder="Search for product or SKU"
+                     autocomplete="off">
+                     <button type="submit" class="search-trigger" id="quick-search-expand" aria-expanded="false" aria-controls="quickSearch" aria-haspopup="true">
+                     <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                           <path d="M16.5423 17.577L10.2616 11.296C9.76155 11.7088 9.18655 12.0319 8.53655 12.2653C7.88655 12.4986 7.21414 12.6153 6.5193 12.6153C4.81014 12.6153 3.36364 12.0235 2.1798 10.84C0.995969 9.65652 0.404053 8.21035 0.404053 6.50152C0.404053 4.79285 0.995803 3.34618 2.1793 2.16152C3.3628 0.977016 4.80897 0.384766 6.5178 0.384766C8.22647 0.384766 9.67314 0.976682 10.8578 2.16051C12.0423 3.34435 12.6346 4.79085 12.6346 6.50002C12.6346 7.21418 12.5147 7.89627 12.2751 8.54627C12.0352 9.19627 11.7153 9.7616 11.3153 10.2423L17.5961 16.523L16.5423 17.577ZM6.5193 11.1155C7.8078 11.1155 8.89914 10.6683 9.7933 9.77402C10.6876 8.87985 11.1348 7.78852 11.1348 6.50002C11.1348 5.21152 10.6876 4.12018 9.7933 3.22601C8.89914 2.33168 7.8078 1.88452 6.5193 1.88452C5.2308 1.88452 4.13947 2.33168 3.2453 3.22601C2.35097 4.12018 1.9038 5.21152 1.9038 6.50002C1.9038 7.78852 2.35097 8.87985 3.2453 9.77402C4.13947 10.6683 5.2308 11.1155 6.5193 11.1155Z" fill="#333333"/>
+                        </svg>
+                     </span>
+                  </button>
+               </form>
+               <div class="loadingOverlay"></div>
+            </div>
+            <div class="reorder-btn-container-desktop">
+               {{#if customer}}
+                  {{> components/common/reorder-btn}}
+               {{/if}}
+            </div>
+            <nav class="nav-utilities">
+               <ul>
+                 <li>
+                     <a
+                      type="button"
+                      class="nav-utilities__custom-link"
+                      href="{{#if customer}}/#/orders{{else}}/#/login{{/if}}"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                          <path d="M9 8.64097C7.87708 8.64097 6.91585 8.24119 6.11629 7.44164C5.31654 6.64189 4.91667 5.68055 4.91667 4.55764C4.91667 3.43472 5.31654 2.47348 6.11629 1.67393C6.91585 0.874179 7.87708 0.474304 9 0.474304C10.1229 0.474304 11.0842 0.874179 11.8837 1.67393C12.6835 2.47348 13.0833 3.43472 13.0833 4.55764C13.0833 5.68055 12.6835 6.64189 11.8837 7.44164C11.0842 8.24119 10.1229 8.64097 9 8.64097ZM0.25 17.5257V14.9319C0.25 14.3607 0.405167 13.8316 0.7155 13.3447C1.02583 12.8578 1.44058 12.4835 1.95975 12.2218C3.11281 11.6565 4.27607 11.2325 5.44954 10.9498C6.62301 10.6671 7.8065 10.5257 9 10.5257C10.1935 10.5257 11.377 10.6671 12.5505 10.9498C13.7239 11.2325 14.8872 11.6565 16.0403 12.2218C16.5594 12.4835 16.9742 12.8578 17.2845 13.3447C17.5948 13.8316 17.75 14.3607 17.75 14.9319V17.5257H0.25ZM2 15.7757H16V14.9319C16 14.6957 15.9316 14.4769 15.7947 14.2757C15.6578 14.0746 15.472 13.9105 15.2373 13.7833C14.232 13.2883 13.2071 12.9132 12.1625 12.6581C11.1178 12.4032 10.0636 12.2757 9 12.2757C7.93639 12.2757 6.88221 12.4032 5.83746 12.6581C4.7929 12.9132 3.76799 13.2883 2.76271 13.7833C2.52801 13.9105 2.34222 14.0746 2.20533 14.2757C2.06844 14.4769 2 14.6957 2 14.9319V15.7757ZM9 6.89097C9.64167 6.89097 10.191 6.6625 10.6479 6.20555C11.1049 5.74861 11.3333 5.1993 11.3333 4.55764C11.3333 3.91597 11.1049 3.36667 10.6479 2.90972C10.191 2.45278 9.64167 2.2243 9 2.2243C8.35833 2.2243 7.80903 2.45278 7.35208 2.90972C6.89514 3.36667 6.66667 3.91597 6.66667 4.55764C6.66667 5.1993 6.89514 5.74861 7.35208 6.20555C7.80903 6.6625 8.35833 6.89097 9 6.89097Z" fill="currentColor"/>
+                       </svg>
+                    </a>
+                 </li>
+                 <li>
+                    <a href="{{urls.cart}}">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                          <path d="M7.34604 23.1507C6.77924 23.1507 6.29731 22.9521 5.90025 22.5548C5.5032 22.1578 5.30467 21.6758 5.30467 21.109C5.30467 20.542 5.5032 20.06 5.90025 19.663C6.29731 19.2659 6.77924 19.0674 7.34604 19.0674C7.91304 19.0674 8.39507 19.2659 8.79213 19.663C9.18918 20.06 9.38771 20.542 9.38771 21.109C9.38771 21.6758 9.18918 22.1578 8.79213 22.5548C8.39507 22.9521 7.91304 23.1507 7.34604 23.1507ZM18.654 23.1507C18.087 23.1507 17.6049 22.9521 17.2079 22.5548C16.8108 22.1578 16.6123 21.6758 16.6123 21.109C16.6123 20.542 16.8108 20.06 17.2079 19.663C17.6049 19.2659 18.087 19.0674 18.654 19.0674C19.2208 19.0674 19.7027 19.2659 20.0998 19.663C20.4968 20.06 20.6953 20.542 20.6953 21.109C20.6953 21.6758 20.4968 22.1578 20.0998 22.5548C19.7027 22.9521 19.2208 23.1507 18.654 23.1507ZM6.01779 4.70833L8.975 10.9007H17.1417L20.5408 4.70833H6.01779ZM5.17896 2.95833H23.509L18.1759 12.6507H8.45L6.85254 15.5674H20.6953V17.3174H3.87988L7.21596 11.309L2.97133 2.375H0.75V0.625H4.07063L5.17896 2.95833Z" fill="currentColor"/>
+                       </svg>
+                       <span class="cart-quantity counter nav__counter"></span>
+                    </a>
+                 </li>
+              </ul>
+             </nav>
+
+             <a href="#" class="nav-trigger header__nav-trigger">
+               <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.5 11.6345V10.1347H17.5V11.6345H0.5ZM0.5 6.74998V5.24998H17.5V6.74998H0.5ZM0.5 1.86523V0.365479H17.5V1.86523H0.5Z" fill="#1C1B1F"/>
+               </svg>         
+            </a>
+
+            <div class="search-overlay header__search-overlay">
+               <div class="shell">
+                  <div class="search__inner" data-prevent-quick-search-close>
+                     <form class="search-large header__search-large" method="get" action="{{urls.search}}" role="search" data-quick-search-form data-url="{{urls.search}}">
+                        <label for="search__field-expanded" class="is-srOnly">Search</label>
+                        <input
+                           id="search__field-expanded"
+                           name="search_query"
+                           data-search-quick
+                           class="search__field"
+                           value=""
+                           placeholder="Search for product or SKU"
+                           type="search"
+                           autocomplete="off">
+                        <button type="submit" class="search-trigger">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                              <path d="M16.5423 17.577L10.2616 11.296C9.76155 11.7088 9.18655 12.0319 8.53655 12.2653C7.88655 12.4986 7.21414 12.6153 6.5193 12.6153C4.81014 12.6153 3.36364 12.0235 2.1798 10.84C0.995969 9.65652 0.404053 8.21035 0.404053 6.50152C0.404053 4.79285 0.995803 3.34618 2.1793 2.16152C3.3628 0.977016 4.80897 0.384766 6.5178 0.384766C8.22647 0.384766 9.67314 0.976682 10.8578 2.16051C12.0423 3.34435 12.6346 4.79085 12.6346 6.50002C12.6346 7.21418 12.5147 7.89627 12.2751 8.54627C12.0352 9.19627 11.7153 9.7616 11.3153 10.2423L17.5961 16.523L16.5423 17.577ZM6.5193 11.1155C7.8078 11.1155 8.89914 10.6683 9.7933 9.77402C10.6876 8.87985 11.1348 7.78852 11.1348 6.50002C11.1348 5.21152 10.6876 4.12018 9.7933 3.22601C8.89914 2.33168 7.8078 1.88452 6.5193 1.88452C5.2308 1.88452 4.13947 2.33168 3.2453 3.22601C2.35097 4.12018 1.9038 5.21152 1.9038 6.50002C1.9038 7.78852 2.35097 8.87985 3.2453 9.77402C4.13947 10.6683 5.2308 11.1155 6.5193 11.1155Z" fill="#333333"/>
+                           </svg>
+                        </button>
+                     </form>
+                     <a href="{{urls.search}}" class="search__close">Cancel</a>
+                     <div class="search__wrapper">
+                           <section data-prevent-quick-search-close data-test>
+                              <div class="quickSearchResults"></div>
+                           </section>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</header>
+
+<div class="search_modal_overlay"></div>
+
+{{region name="featured_cards--global"}}
+{{region name="featured_education--global"}}
+{{{region name="header_bottom--global"}}}
+{{{region name="header_bottom"}}}

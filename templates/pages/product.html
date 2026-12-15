@@ -1,0 +1,103 @@
+---
+products:
+    new:
+        limit: {{theme_settings.homepage_new_products_count}}
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+gql: "query productMetafields($productId: Int!){
+    channel{
+      metafields(namespace: \"channel_data\"){
+        edges{
+          node{
+            key
+            value
+          }
+        }
+      }
+    }
+    site {
+        product(entityId: $productId){
+            name
+            metafields(namespace: \"product_data\") {
+                edges {
+                  node {
+                    key
+                    value
+                  }
+                }
+              }
+              variants(first: 50) {
+                edges {
+                  node {
+                  entityId
+                  sku
+                    metafields(namespace: \"variant_data\") {
+                      edges {
+                        node {
+                          key
+                          value
+                          entityId
+                        }
+                      }
+                    }
+                    entityId
+                    options {
+                      edges {
+                        node {
+                          displayName
+                          values {
+                            edges {
+                              node {
+                                label
+                                entityId
+                              }
+                            }
+                          }
+                          entityId
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              brand {
+                metafields(namespace: \"brand_data\") {
+                  edges {
+                    node {
+                      key
+                      value
+                    }
+                  }
+                }
+              }
+            }
+          }
+}"
+---
+{{inject 'productId' product.id}}
+{{inject 'productMainImage' product.main_image.data}}
+{{inject 'placeholderImage' (cdn theme_settings.default_image_product 1x=theme_settings.productgallery_size) }}
+
+
+{{#partial "page"}}
+
+    {{#each product.shipping_messages}}
+        {{> components/common/alert/alert-info message}}
+    {{/each}}
+    <div>
+        {{> components/products/product-view metafields=gql.data.site.product.metafields product-variant-metafields=gql.data.site.product.variants}}
+
+        {{{region name="product_below_content"}}}
+
+    </div>
+
+    {{> components/products/schema}}
+{{/partial}}
+{{> layout/base}}

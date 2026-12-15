@@ -1,0 +1,54 @@
+<div class="popup-alt" id="popup-add-to-cart">
+
+    <h2 class="popup__title">
+        {{lang 'cart.added_to_cart.label'}}
+
+        <svg><use xlink:href="#icon-check" /></svg>
+    </h2>
+
+    <div class="popup__content">
+        <div class="product-alt product-alt--popup">
+            {{#with cart.added_item}}
+            <div class="product__image">
+                <figure>
+                    <a href="{{../urls.cart}}">
+                        {{#if image '==' null}}
+                            <img style="min-width:350px;" src="{{getImage (cdn ../theme_settings.default_image_product) '367x367' }}" alt="">
+                        {{else}}
+                            <img src="{{getImageSrcset image 1x='367x367' }}"  alt="{{image.alt}}">
+                        {{/if}}
+                    </a>
+                </figure>
+            </div>
+
+            <div class="product__content">
+                <h5 class="product__title">{{name}}</h5>
+                {{#each this.options}}
+                <p>{{name}}: {{value}}</p>
+                {{/each}}
+
+                <span class="product__price">{{price.formatted}}</span>
+            </div>
+            {{/with}}
+
+
+    <div class="popup__actions">
+        <a href="{{urls.cart}}" class="button button-primary--alt icon--right">
+            {{lang 'cart.added_to_cart.view_or_edit_cart' qty=cart.quantity}}
+            <svg><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+        {{#if cart.show_primary_checkout_button}}
+
+        <a href="{{urls.checkout.single_address}}" class="button button-primary icon--right" data-primary-checkout-now-action>
+            {{lang 'cart.added_to_cart.proceed_to_checkout'}}
+            <svg><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+        {{/if}}
+        <div class="previewCartCheckout-additionalCheckoutButtons">
+            {{#each cart.additional_checkout_buttons}}
+                {{{this}}}
+            {{/each}}
+        </div>
+       
+    </div>
+</div>

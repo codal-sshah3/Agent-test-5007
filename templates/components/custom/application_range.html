@@ -1,0 +1,45 @@
+{{assignVar "ppaShown" "false"}}
+
+{{#each gql.data.site.product.variants.edges}}
+    {{#each node.metafields.edges}}
+        {{#if node.key '==' "application_range"}}
+            {{#if node.value}}
+                {{assignVar "ppaShown" "true"}}
+            {{/if}}
+        {{/if}}
+    {{/each}}
+{{/each}}
+
+{{#if (getVar "ppaShown") '==' "true"}}
+    <div class="product-ppa-badge" data-ppa-badge data-product-price="{{product.price.without_tax.value}}">
+        {{#each gql.data.site.product.variants.edges}}
+            {{#each node.metafields.edges}}
+                {{#if node.key '==' "application_range"}}
+                    <span
+                        class="ppa-badge__text"
+                        data-ppa-text
+                        data-application-range="{{node.value}}"
+                        data-variant-sku="{{../node.sku}}"
+                        style="display:none"
+                    ></span>
+                {{/if}}
+            {{/each}}
+        {{/each}}
+    </div>
+{{else}}
+    {{#each gql.data.site.product.metafields.edges}}
+        {{#if node.key '==' "application_range"}}
+            {{#if node.value}}
+                <div class="product-ppa-badge" data-ppa-badge data-product-price="{{product.price.without_tax.value}}">
+                    <span
+                        class="ppa-badge__text"
+                        data-ppa-text
+                        data-application-range="{{node.value}}"
+                        data-variant-sku="default"
+                        style="display:none"
+                    ></span>
+                </div>
+            {{/if}}
+        {{/if}}
+    {{/each}}
+{{/if}}

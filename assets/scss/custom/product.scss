@@ -1,0 +1,150 @@
+.slider-products-def .product, .slider-products-defa .product {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 2.3rem;
+	position: relative;
+
+	@include breakpoint-down(mobile) {
+		gap: 1rem;
+	}
+
+	.product__image {
+		aspect-ratio: 1;
+		margin-bottom: 2.2rem;
+
+		@include breakpoint-down(mobile) {
+			margin-bottom: 1.2rem;
+		}
+	}
+
+	.product__content {
+		flex: 1;
+	}
+
+	.product__entry {
+		@include breakpoint-down(mobile) {
+			padding-right: 10%;
+		}
+
+		p {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			color: #707170;
+		}
+
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	h3, h6 {
+		font-family: stencilFontFamily(gothic);
+  		letter-spacing: -0.022em;
+  		margin-bottom: 0.4rem;
+  		color: #333333;
+  		font-size: 1.6rem;
+  		line-height: 1.3;
+  		font-weight: 800;
+		min-height: 45px;
+		text-transform: uppercase;
+	}
+
+	.product__bar {
+		display: flex;
+		gap: 14px;
+
+		.price {
+			font-weight: 600;
+		}
+	}
+}
+
+.product--adjust {
+	position: relative;
+
+	@include breakpoint-down(tablet) {
+	  display: flex;
+	  border: 0.1rem solid #e6ecef;
+	  padding: 0.8rem;
+	  gap: 1.6rem;
+	  height: 100%;
+	}
+	height: inherit !important;
+	h6 {
+	  //		display: none;
+	  font-family: stencilFontFamily('gothic');
+	  font-style: normal;
+	  font-weight: 800;
+	  font-size: 1.4rem;
+	  text-transform: uppercase;
+	  color: #333333;
+	  margin-bottom: 1rem;
+  
+	  @include breakpoint-down(tablet) {
+		display: block;
+		margin-bottom: 0.2rem;
+		margin-top: 0px;
+		color: #333333;
+		text-transform: uppercase;
+		font-family: stencilFontFamily('gothic');
+	  }
+	}
+  
+	.product__image {
+	  @include breakpoint-down(tablet) {
+		margin-bottom: 0;
+	  }
+	}
+	.product__image img{
+		@include breakpoint-down(tablet) {
+		max-height: 10rem;
+  		width: 8rem !important;
+		}
+	}
+  
+	.product__entry {
+		margin: 1.5rem 0;
+	  @include breakpoint-down(tablet) {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: left;
+	  }
+  
+	  p {
+		font-size: 1.4rem;
+		line-height: 150%;
+		color: stencilColor('c-base');
+		@include breakpoint-down(tablet) {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+		}
+	  }
+	}
+	.product__link {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+	  }
+  }  
+
+.product-data .pdp-promo{
+	background-color: rgba(76, 175, 80, 0.1);
+	border-radius: 4px;
+	padding: 12px;
+	p{
+		font-weight: 700;
+		font-size: 14px;
+		text-align: center;
+		margin: 0;
+	}
+}

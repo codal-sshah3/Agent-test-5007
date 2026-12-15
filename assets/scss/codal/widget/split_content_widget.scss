@@ -1,0 +1,327 @@
+.section-bisco {
+	color: stencilColor('c-white');
+	position: relative;
+	overflow: hidden;
+
+	@include breakpoint-down(tablet) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.section__image {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 50%;
+		height: 100%;
+		margin: 0;
+
+		@include breakpoint-down(tablet) {
+			position: relative;
+			width: unset;
+			height: auto;
+			top: unset;
+			aspect-ratio: 390/293;
+			left: unset;
+			margin: 0 -1.8rem;
+			order: 0;
+		}
+	}
+	.label {
+		display: inline-flex;
+		vertical-align: middle;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8rem;
+		font-size: 1.4rem;
+		font-weight: 600;
+		border-radius: 10rem;
+		background-color: stencilColor('c-white');
+		color: #231f20;
+		padding: 0.4rem 1.2rem;
+	}
+
+	.section__image > img,
+	.section__image > picture > img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.section__label {
+		position: absolute;
+		background: stencilColor('c-white');
+		bottom: 6.4rem;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 10;
+
+		@include breakpoint-down(mobile) {
+			bottom: 3.2rem;
+		}
+	}
+
+	.section__inner {
+		position: relative;
+		width: 50%;
+		max-width: 50%;
+		margin-left: auto;
+		text-align: center;
+		padding: 7.3rem 0 2.7rem;
+		overflow: hidden;
+
+		@include breakpoint-down(tablet) {
+			order: 1;
+			width: 100%;
+			max-width: 100%;
+		}
+
+		@include breakpoint-down(mobile) {
+			padding: 3.7rem 0 2.7rem;
+		}
+	}
+
+	.section__decoration {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 100%;
+	}
+
+	.section__decoration img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.section__wrapper {
+		max-width: 50.8rem;
+		margin: 0 auto;
+		.section__content {
+			position: relative;
+			z-index: 91;
+
+			div.custom-content {
+				ul {
+					li {
+						list-style: none;
+						padding-left: 32px;
+						position: relative;
+						padding: 5px 5px 5px 32px;
+
+						@include breakpoint('medium') {
+							padding: 10px 10px 10px 32px;
+						}
+
+						&::before {
+							content: '';
+							position: absolute;
+							top: 50%;
+							left: 0%;
+							transform: translate(0%, -50%);
+							height: 24px;
+							width: 24px;
+							background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='25' viewBox='0 0 24 25' fill='none'%3E%3Cmask id='mask0_4393_24826' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='24' height='25'%3E%3Crect y='0.148438' width='24' height='24' fill='%23D9D9D9'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_4393_24826)'%3E%3Cpath d='M9.55032 17.8018L4.21582 12.4673L5.28482 11.398L9.55032 15.6635L18.7158 6.49805L19.7848 7.5673L9.55032 17.8018Z' fill='%230079C1'/%3E%3C/g%3E%3C/svg%3E");
+							background-size: contain;
+							background-repeat: no-repeat;
+							background-position: center;
+						}
+					}
+				}
+			}
+		}
+
+		@include breakpoint-down(tablet) {
+			max-width: unset;
+		}
+	}
+
+	.section__actions {
+		position: relative;
+		padding-top: 2.2rem;
+
+		&:before {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			top: 0;
+			left: -50vw;
+			right: -50vw;
+			height: 0.1rem;
+			background-color: rgba(256, 246, 246, 0.1);
+		}
+
+		.btn-arrow.btn-arrow--white {
+			gap: 0.8rem;
+			fill: stencilColor('c-white');
+			svg {
+				top: 0;
+			}
+		}
+	}
+
+	.section__subtitle {
+		position: relative;
+		display: inline-block;
+		text-transform: uppercase;
+		font-size: 1.4rem;
+		font-weight: 600;
+		line-height: 1.5;
+		margin-bottom: 6.3rem;
+		padding-top: 0.9rem;
+
+		@include breakpoint-down(mobile) {
+			margin-bottom: 4.4rem;
+		}
+
+		&:before {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 0.3rem;
+			background-color: stencilColor('c-white');
+		}
+	}
+
+	.section__content-title {
+		font-weight: 300;
+		font-size: 3.2rem !important;
+		@include breakpoint-down(mobile) {
+			font-size: 2.8rem !important;
+		}
+		color: stencilColor('c-white');
+		line-height: 1.2;
+	}
+
+	.section__content-title:not(:last-child) {
+		margin-bottom: 1.4rem;
+	}
+
+	.section__content-title strong {
+		font-weight: 800;
+		margin-top: 0.6rem;
+		text-transform: uppercase;
+		display: block;
+	}
+
+	.section__entry {
+		margin-bottom: 6rem;
+		@include breakpoint-down(mobile) {
+			margin-bottom: 4rem;
+		}
+	}
+
+	.section__features {
+		@include breakpoint-down(mobile) {
+			max-width: 80%;
+			margin: 0 auto;
+		}
+	}
+
+	.feature-wrap {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 4rem;
+		@include breakpoint-down(mobile) {
+			grid-template-columns: repeat(1, 1fr);
+			gap: 3.8rem;
+		}
+	}
+	.section__content {
+		margin-bottom: 8.7rem;
+		position: relative;
+		@include breakpoint-down(mobile) {
+			margin-bottom: 4rem;
+		}
+	}
+
+	&.contain {
+		.section__image > picture > img {
+			object-fit: contain;
+		}
+	}
+
+	&.cover {
+		.section__image > picture > img {
+			object-fit: cover;
+		}
+	}
+
+	&.small {
+		@include breakpoint('medium') {
+			min-height: 300px;
+		}
+		.section__image > picture > img {
+			min-height: 300px;
+			@include breakpoint('medium') {
+				min-height: initial;
+			}
+		}
+	}
+
+	&.medium {
+		@include breakpoint('medium') {
+			min-height: 400px;
+		}
+		.section__image > picture > img {
+			min-height: 400px;
+			@include breakpoint('medium') {
+				min-height: initial;
+			}
+		}
+	}
+
+	&.large {
+		@include breakpoint('medium') {
+			min-height: 500px;
+		}
+		.section__image > picture > img {
+			@include breakpoint('medium') {
+				min-height: initial;
+			}
+		}
+	}
+}
+
+.section-bisco--adjust {
+	.section__content {
+		margin-bottom: 19.6rem;
+
+		@include breakpoint-down(tablet) {
+			margin-bottom: 10rem;
+		}
+		@include breakpoint-down(mobile) {
+			margin-bottom: 8.5rem;
+			margin-top: 5.5rem;
+		}
+	}
+
+	.section__image {
+		left: unset;
+		right: 0;
+	}
+
+	.section__inner {
+		margin: 0 auto 0 0;
+	}
+
+	.section__subtitle {
+		color: stencilColor('c-white');
+
+		margin-bottom: 19.7rem;
+
+		@include breakpoint-down(tablet) {
+			margin-bottom: 10rem;
+		}
+		@include breakpoint-down(mobile) {
+			margin-bottom: 2.3rem;
+		}
+	}
+}

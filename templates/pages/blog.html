@@ -1,0 +1,148 @@
+---
+blog:
+    posts:
+        limit: 20
+        summary: 100
+---
+{{inject "tag" blog.tag}}
+{{#partial "head"}}
+    {{#if pagination.blog.previous}}
+        <link rel="prev" href="{{pagination.blog.previous}}">
+    {{/if}}
+    {{#if pagination.blog.next}}
+        <link rel="next" href="{{pagination.blog.next}}">
+    {{/if}}
+{{/partial}}
+
+{{#partial "page"}}  
+<div class="shell">
+        {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+</div>
+<main class="page">
+    {{{region name="full_width_region_01"}}}
+    <div class="shell">
+      {{{region name="contained_region_01"}}}
+    </div>
+    {{{region name="full_width_region_02"}}}
+    <div class="shell">
+      {{{region name="contained_region_02"}}}
+    </div>
+
+    <div class="shell">
+      {{#unless theme_settings.hide_blog_page_heading }}
+          <h1 class="page-heading">{{ blog.name }}</h1>
+      {{/unless}}
+
+
+
+    <div id="filters">
+      <h2><a href="/blog/" {{#if blog.tag '==' null}}class="active"{{/if}}>All</a></h2>
+      <h2><a href="/blog/tag/Adhesion" {{#if blog.tag '==' "Adhesion"}}class="active"{{/if}}>Adhesion</a></h2>
+      <h2><a href="/blog/tag/Zirconia Bonding" {{#if blog.tag '==' "Zirconia Bonding"}}class="active"{{/if}}>Zirconia Bonding</a></h2>
+      <h2><a href="/blog/tag/Cementation" {{#if blog.tag '==' "Cementation"}}class="active"{{/if}}>Cementation</a></h2>
+      <h2><a href="/blog/tag/Composites" {{#if blog.tag '==' "Composites"}}class="active"{{/if}}>Composites</a></h2>
+      <h2><a href="/blog/tag/Core Build-Up" {{#if blog.tag '==' "Core Build-Up"}}class="active"{{/if}}>Core Build-Up</a></h2>
+      <h2><a href="/blog/tag/Pulp Treatment" {{#if blog.tag '==' "Pulp Treatment"}}class="active"{{/if}}>Pulp Treatment</a></h2>
+      <h2><a href="/blog/tag/THERA Calcium Releasing" {{#if blog.tag '==' "THERA Calcium Releasing"}}class="active"{{/if}}>THERA Calcium Releasing</a></h2>
+      <h2><a href="/blog/tag/Post-Op Sensitivity" {{#if blog.tag '==' "Post-Op Sensitivity"}}class="active"{{/if}}>Post-Op Sensitivity</a></h2>
+      <h2><a href="/blog/tag/Techniques" {{#if blog.tag '==' "Techniques"}}class="active"{{/if}}>Techniques</a></h2>
+      <h2><a href="/blog/tag/News" {{#if blog.tag '==' "News"}}class="active"{{/if}}>News</a></h2>
+      <h2><a href="/blog/tag/Restorative" {{#if blog.tag '==' "Restorative"}}class="active"{{/if}}>Restorative</a></h2>
+      <h2><a href="/blog/tag/Primers" {{#if blog.tag '==' "Primers"}}class="active"{{/if}}>Primers</a></h2>
+      <h2><a href="/blog/tag/Etchants" {{#if blog.tag '==' "Etchants"}}class="active"{{/if}}>Etchants</a></h2>
+      <h2><a href="/blog/tag/BISCO Bites" {{#if blog.tag '==' "BISCO Bites"}}class="active"{{/if}}>BISCO Bites</a></h2>
+      <h2><a href="/blog/tag/Watch" {{#if blog.tag '==' "Watch"}}class="active"{{/if}}>Watch</a></h2>
+
+    </div> 
+      <hr class="filters-hr" />
+      <div id="posts-count"></div>
+      <div id="blog-posts" class="section-primary">
+        {{#each blog.posts}}
+        <div class="article-card {{#contains (pluck tags "name") "Watch"}}alt{{/contains}}">
+          <a href="{{url}}" class="article__link"></a>
+          <figure class="article__image">  
+            {{#if thumbnail}}            
+                {{> components/common/responsive-img
+                    image=thumbnail
+                    fallback_size=theme_settings.blog_size
+                    lazyload=theme_settings.lazyload_mode
+                }}
+                {{else}}
+                <img src="https://store-4xfcjqmnan.mybigcommerce.com/content/EducationSquares.jpg" alt="{{title}}">
+                {{/if}}
+              </figure>
+              <div class="article__inner">
+                  <h3>{{title}}</h3>
+                  {{#isnt author ""}}
+                    <span class="article__author">{{author}}</span>
+                    {{/isnt}}
+                  <div class="article__entry">
+                    {{#isnt summary ""}}
+                   <p>{{{summary}}}</p> 
+                    {{/isnt}}
+                  </div>
+              </div>
+              <div class="article__actions" style="justify-content: flex-start;">
+              {{#each tags}}
+                {{#or (if name '==' "Read") (if name '==' "Watch")}}
+                <a href="{{../url}}" class="button" style="order: 1;">{{name}}
+                </a>
+              {{/or}}
+            {{/each}}
+      </div>
+
+      </div>
+      {{/each}}
+    </div>
+
+
+    <div id="page-numbers">
+        <a href="{{pagination.blog.previous}}" class="prev-btn-container">
+          <button id="prev-btn" {{#unless pagination.blog.previous}}disabled{{/unless}}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <mask id="mask0_2482_2894" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+              <rect width="24" height="24" fill="#D9D9D9"/>
+              </mask>
+              <g mask="url(#mask0_2482_2894)">
+              <path d="M13.9999 17.6532L8.34619 11.9995L13.9999 6.3457L15.0537 7.39945L10.4537 11.9995L15.0537 16.5995L13.9999 17.6532Z" fill="#231F20"/>
+              </g>
+              </svg>
+          </button>
+        </a>
+        
+        {{#if pagination.blog.links}}
+          {{#each pagination.blog.links}}
+            <a href="{{url}}" class="pagination-link {{#if current}}active{{/if}}" data-page="{{number}}">{{number}}</a>
+          {{/each}}
+        {{else}}
+          <a href="#" class="pagination-link" data-page="1">1</a>
+        {{/if}}
+
+          <a href="{{pagination.blog.next}}" class="next-btn-container">
+            <button id="next-btn" {{#unless pagination.blog.next}}disabled{{/unless}}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_2763_28163" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                <rect width="24" height="24" fill="#D9D9D9"/>
+                </mask>
+                <g mask="url(#mask0_2763_28163)">
+                <path d="M12.9457 11.9995L8.3457 7.39945L9.39945 6.3457L15.0532 11.9995L9.39945 17.6532L8.3457 16.5995L12.9457 11.9995Z" fill="#231F20"/>
+                </g>
+                </svg>
+            </button>
+          </a>
+    </div>
+
+
+</main>
+
+{{{region name="full_width_region_03"}}}
+<div class="shell">
+  {{{region name="contained_region_03"}}}
+</div>
+{{{region name="full_width_region_04"}}}
+<div class="shell">
+  {{{region name="contained_region_04"}}}
+</div>
+
+{{/partial}}
+{{> layout/base}}

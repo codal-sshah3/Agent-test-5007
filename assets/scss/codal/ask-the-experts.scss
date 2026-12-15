@@ -1,0 +1,100 @@
+div.body#main-content[data-page='ask-the-experts'] {
+	background-color: stencilColor('color-greyLight');
+	margin: 0;
+	main.page.ask-the-experts {
+		margin: 0;
+		.sectionBlock {
+			display: flex;
+			flex-direction: column;
+			max-width: 1512px;
+			margin: 0 auto;
+			padding: 20px 18px;
+
+			@include breakpoint('medium') {
+				flex-direction: row;
+				padding: 0px 64px;
+				margin: 30px auto;
+			}
+
+			.sectionColumn {
+				width: 100%;
+
+				@include breakpoint('medium') {
+					width: 60%;
+				}
+
+				& + div[data-content-region='region_widget_content'] {
+					width: 100%;
+					@include breakpoint('medium') {
+						width: 40%;
+					}
+				}
+			}
+
+			&.top {
+				@include breakpoint('medium') {
+					margin: 0px auto 90px auto;
+				}
+				.sectionColumn {
+					@include breakpoint('medium') {
+						width: 64%;
+						flex-wrap: wrap;
+					}
+
+					.title {
+						color: stencilColor('c-primary-blue-light');
+						font-family: stencilFontFamily('gothic');
+						font-size: 32px;
+						font-style: normal;
+						font-weight: 800;
+
+						@include breakpoint('medium') {
+							font-size: 48px;
+						}
+					}
+
+					& + div.widgetPlaceholder {
+						width: auto;
+						flex: 1;
+					}
+				}
+			}
+
+			&.content {
+				display: flex;
+				flex-wrap: wrap;
+
+				& > div {
+					width: 100%;
+				}
+			}
+
+			&.bottom {
+				flex-direction: column;
+
+				@include breakpoint('medium') {
+					width: 100%;
+					max-width: initial;
+					padding: 0;
+				}
+
+				& > div[data-content-region='region_widget_footer'] {
+					width: 100%;
+				}
+
+				div[data-content-region='region_widget_footer__contained'] {
+					background-color: stencilColor('color-white');
+					border-top: 1px solid stencilColor('c-tint-dark-blue');
+					width: 100%;
+					max-width: 1512px;
+					margin: 0 auto;
+					padding: 20px 18px;
+
+					@include breakpoint('medium') {
+						padding: 0px 64px;
+					}
+				}
+			}
+		}
+	}
+}

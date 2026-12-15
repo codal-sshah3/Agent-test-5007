@@ -1,0 +1,97 @@
+/* ------------------------------------------------------------ *\
+	accordion
+\* ------------------------------------------------------------ */
+
+.accordion {
+	display: flex;
+	margin: 0 -1rem;
+
+	@include breakpoint-down(mobile) {
+		flex-direction: column;
+		margin: 0;
+		gap: 2.5rem;
+	}
+
+	.accordion__section:nth-last-child(1) .accordion__head {
+		//padding-bottom: 2.5rem;
+		//border-bottom: 0.1rem solid rgba(256, 256, 256, 0.1);
+	}
+
+	/* .accordion__section size2 */
+	.accordion__section--size2 {
+		width: calc(22% - 1rem);
+
+		@include breakpoint-down(mobile) {
+			width: 100%;
+			max-width: 100%;
+			padding: 0;
+		}
+	}
+
+	.accordion__head {
+		padding: 0 0 2rem;
+    	cursor: pointer;
+		position: relative;
+		text-transform: uppercase;
+		@include breakpoint-down(mobile) {
+			padding: 2.7rem 4rem 0 0;
+			border-top: 0.1rem solid rgba(256, 256, 256, 0.1);
+
+		&:before {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			right: 0.7rem;
+			top: 3rem;
+			width: 1.5rem;
+			height: 0.9rem;
+			background-image: url('#{$base_store}content/chevron.svg');
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+		}
+	}
+
+	.accordion__head h4 {
+		color: stencilColor('c-white');
+		line-height: 1.2;
+  		font-weight: 800;
+  		letter-spacing: -0.026em;
+  		font-family: stencilFontFamily('gothic');
+		@include breakpoint-down(mobile) {
+			font-size: 1.6rem;
+			text-transform: uppercase;
+			margin-bottom: 0;
+		}
+	}
+
+	.accordion__body {
+		display: contents;
+		grid-template-rows: 0fr;
+		//transition: grid-template-rows var(--t-duration) ease-in-out;
+
+		@include breakpoint-down(mobile) {
+			display: grid;
+		}
+	}
+
+	.accordion__content {
+		overflow: hidden;
+		//transition: padding var(--t-duration) ease-in-out;
+	}
+
+	/* is open */
+	.is-open > .accordion__body {
+		grid-template-rows: 1fr;
+	}
+
+	.is-open > .accordion__head:before {
+		transform: rotate(180deg);
+	}
+
+	.is-open > .accordion__body > .accordion__content {
+		@include breakpoint-down(mobile) {
+			padding: 4.8rem 0 1.8rem;
+		}
+	}
+}

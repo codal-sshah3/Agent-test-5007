@@ -1,0 +1,14 @@
+{{#if product_results.products}}    
+<h4>{{lang 'search.results.suggestions'}}</h4>
+    <ul class="list-links" data-list-name="Quick Search Results">
+        {{#each product_results.products}}
+        <li>
+              <a href="{{url}}"> {{name}}</a>
+        </li>
+        {{/each}}
+    </ul>
+{{else}}
+<h4>
+        {{{lang 'search.results.quick_count' count=pagination.product_results.total search_query=(sanitize forms.search.query) }}}
+</h4>
+{{/if}}

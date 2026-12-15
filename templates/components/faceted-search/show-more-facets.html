@@ -1,0 +1,42 @@
+<div class="modal-body">
+    <h1 class="facet-quick-heading">
+        {{#if facet_title}}
+            {{facet_title}}
+        {{else}}
+            {{all_facets}}
+        {{/if}}
+    </h1>
+    <div class="form-field" id="facetedSearch-filterItems">
+        <input class="form-input" type="search" placeholder="{{lang 'forms.search.search'}}">
+    </div>
+    <ul class="navList facetedSearch-optionColumns">
+        {{#each facets}}
+            {{#if facet '===' ../all_facets}}
+                {{#each items}}
+                    <li class="navList-item">
+                        <a
+                        href="{{url}}"
+                        class="navList-action navList-action--checkbox{{#if selected}} is-selected{{/if}}"
+                        rel="nofollow"
+                        data-id="{{id}}"
+                        data-faceted-search-facet
+                        >
+                            {{{sanitize title}}}
+                            {{#if ../show_product_counts}}
+                                {{#if count}}
+                                    <span>({{count}})</span>
+                                {{/if}}
+                            {{/if}}
+
+                            <span class="navList-action-close" aria-hidden="true">
+                                <svg class="icon">
+                                    <use href="#icon-close"/>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+                {{/each}}
+            {{/if}}
+        {{/each}}
+    </ul>
+</div>

@@ -1,0 +1,260 @@
+// Typesense listing pages (POC): search results page and category pages.
+// The pages reuse the theme's own markup and classes, so most styling comes from
+// custom/search.scss and custom/plp/category.scss. This file only adds what's new:
+// the search tabs, the News & Information list, placeholder cards and the loading fade.
+// (The rules that show our layout and hide BigCommerce's live in
+// templates/components/typesense/head-script.html, so they apply before the page draws.)
+
+// ---------------------------------------------------------------------------
+// Search tabs: Products / News & Information
+// (The theme hides BigCommerce's tabs; ours are always shown.)
+// ---------------------------------------------------------------------------
+.ts-shell .ts-tabs {
+    grid-column: 1 / -1;
+    margin-top: 1.6rem;
+    background: none;
+    border: 0;
+
+    .navBar-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2.4rem;
+        margin: 0;
+        list-style: none;
+    }
+
+    .navBar-item {
+        margin: 0;
+    }
+
+    .navBar-action,
+    .navBar-action-color--active {
+        display: inline-block;
+        padding: 0.8rem 0;
+        border-bottom: 0.2rem solid transparent;
+        font-size: 1.5rem;
+        color: stencilColor('c-neutral-grey');
+        text-decoration: none;
+        text-transform: none;
+    }
+
+    .navBar-action-color--active {
+        border-bottom-color: stencilColor('c-primary-blue-light');
+        font-weight: 700;
+        color: stencilColor('c-primary-black');
+    }
+}
+
+// ---------------------------------------------------------------------------
+// News & Information tab
+// ---------------------------------------------------------------------------
+
+// The "Show:" and sort boxes, styled like the product sort box
+.ts-shell #search-results-content .actionBar {
+    .form-fieldset {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+        margin: 0;
+    }
+
+    .form-field {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 0.875rem 1.5rem;
+        border: 0.1rem solid stencilColor('c-primary-black');
+        border-radius: 100px;
+
+        &:after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 8px;
+            height: 8px;
+            border-top: 1px solid stencilColor('c-primary-black');
+            border-right: 1px solid stencilColor('c-primary-black');
+            transform: rotate(135deg);
+            pointer-events: none;
+        }
+    }
+
+    .form-label {
+        margin: 0 0.6rem 0 0;
+        font-size: 1.4rem;
+    }
+
+    .form-select {
+        appearance: none;
+        min-height: 24px;
+        padding: 0 40px 0 0;
+        border: 0;
+        background: none;
+        font-size: 1.4rem;
+    }
+}
+
+.ts-contentList {
+    list-style: none;
+    margin: 2.4rem 0 0;
+    padding: 0;
+}
+
+.ts-contentItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 2rem 0;
+    border-top: 0.1rem solid stencilColor('c-tint-dark-blue');
+}
+
+.ts-contentItem-meta {
+    font-size: 1.2rem;
+    color: stencilColor('c-neutral-grey');
+}
+
+.ts-contentItem-title {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.35;
+
+    a {
+        color: stencilColor('c-primary-black');
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.ts-contentItem-snippet {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    color: stencilColor('c-base');
+}
+
+// Typesense marks the words that matched. Show them in bold, not highlighter yellow.
+.ts-contentItem-title,
+.ts-contentItem-snippet {
+    mark {
+        background: none;
+        font-weight: 700;
+        color: stencilColor('c-primary-black');
+    }
+}
+
+.ts-empty {
+    font-size: 1.5rem;
+    color: stencilColor('c-primary-black');
+}
+
+// ---------------------------------------------------------------------------
+// Filters: values past the first 8 wait behind "Show More"
+// ---------------------------------------------------------------------------
+.ts-shell .navList-item.ts-facetHidden {
+    display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Placeholders shown until the first results arrive
+// ---------------------------------------------------------------------------
+@keyframes ts-shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+%ts-skeleton-block {
+    display: block;
+    border-radius: 0.8rem;
+    background: linear-gradient(90deg, #f1f3f5 0%, #e6eaee 50%, #f1f3f5 100%);
+    background-size: 800px 100%;
+    animation: ts-shimmer 1.2s linear infinite;
+}
+
+.ts-skeleton-line {
+    @extend %ts-skeleton-block;
+    height: 1.4rem;
+    margin-top: 1.2rem;
+
+    &--short {
+        width: 40%;
+    }
+
+    &--heading {
+        width: 60%;
+        height: 1.8rem;
+        margin-top: 0;
+    }
+}
+
+.ts-skeleton--facets {
+    padding: 2rem 0;
+}
+
+.ts-skeleton-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.8rem;
+    margin-bottom: 2rem;
+
+    .ts-skeleton-line {
+        width: 12rem;
+        margin: 0;
+    }
+}
+
+.ts-skeleton-pill {
+    @extend %ts-skeleton-block;
+    width: 20rem;
+    height: 4.6rem;
+    border-radius: 100px;
+}
+
+.ts-skeleton-card {
+    padding-bottom: 2rem;
+}
+
+.ts-skeleton-image {
+    @extend %ts-skeleton-block;
+    aspect-ratio: 1;
+    width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// While a new search loads, fade the current results slightly
+// ---------------------------------------------------------------------------
+.ts-shell.ts-loading {
+    .page-content,
+    #faceted-search-container {
+        opacity: 0.55;
+        pointer-events: none;
+        transition: opacity 0.15s ease-in-out;
+    }
+}
+
+// "Your search for ... did not match" message
+.ts-noResults {
+    margin-top: 2rem;
+
+    .search-suggestion + .search-suggestion {
+        margin-top: 1.6rem;
+    }
+
+    ul {
+        margin: 0.8rem 0 0 2rem;
+    }
+}
+
+// "Discontinued" label on product cards (see DISCONTINUED_PRODUCTS in typesense-shared.js)
+.card-text--discontinued {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: stencilColor('c-neutral-grey');
+}

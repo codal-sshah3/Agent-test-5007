@@ -1,0 +1,8 @@
+.articles {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	@include breakpoint-down(tablet) {
+		grid-template-columns: 1fr;
+	}
+	gap: 2.2rem;
+}

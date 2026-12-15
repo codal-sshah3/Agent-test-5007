@@ -1,0 +1,78 @@
+<div id="add-to-cart-wrapper" class="add-to-cart-wrapper" {{#unless product.can_purchase}}style="display: none"{{/unless}}>
+    {{#if product.show_quantity_input}}
+        {{inject 'productQuantityErrorMessage'  (lang 'products.quantity_error_message')}}
+        <div class="form-field form-field--increments">
+            <label class="form-label form-label--alternate"
+                   for="qty[]">{{lang 'products.quantity'}}</label>
+                <div class="form-increment" data-quantity-change>
+            <button class="button button--icon"
+                    data-cart-update
+                    data-cart-itemid="{{id}}"
+                    data-action="dec"
+            >
+                <span class="is-srOnly">{{lang 'products.quantity_decrease' name=name}}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#231F20" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path></svg>
+            </button>
+                    <input class="form-input form-input--incrementTotal cart-item-qty-input"
+                           id="qty[]"
+                           name="qty[]"
+                           type="tel"
+                           value="{{#if product.min_purchase_quantity}}{{product.min_purchase_quantity}}{{else}}1{{/if}}"
+                           data-quantity-min="{{product.min_purchase_quantity}}"
+                           data-quantity-max="{{product.max_purchase_quantity}}"
+                           min="1"
+                           pattern="[0-9]*"
+                           aria-live="polite">
+                <button class="button button--icon"
+                           data-cart-update
+                           data-cart-itemid="{{id}}"
+                           data-action="inc"
+                   >
+                       <span class="is-srOnly">{{lang 'products.quantity_increase' name=name}}</span>
+                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#000000" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg>
+                   </button>
+                </div>
+        </div>
+        {{/if}}
+
+    <div class="alertBox productAttributes-message" style="display:none">
+        <div class="alertBox-column alertBox-icon">
+            <icon glyph="ic-success" class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path></svg></icon>
+        </div>
+        <p class="alertBox-column alertBox-message"></p>
+    </div>
+    {{#or customer (unless settings.hide_price_from_guests)}}
+        <div class="add-to-cart-buttons {{#if product.pre_order}}pre-order-buttons{{/if}}">
+            <div class="form-action">
+                <input
+                        id="form-action-addToCart"
+                        data-wait-message="{{lang 'products.adding_to_cart'}}"
+                        class="button product--add-to-cart"
+                        type="submit"
+                        value="{{#if product.pre_order}}{{lang 'products.pre_order'}}{{else}}{{lang 'products.add_to_cart'}}{{/if}}"
+                >
+                <span class="product-status-message aria-description--hidden">{{lang 'products.adding_to_cart'}} {{lang 'category.add_cart_announcement'}}</span>
+            </div>
+            {{#if this.with_wallet_buttons}}
+                <div class="add-to-cart-wallet-buttons" data-add-to-cart-wallet-buttons>
+                    {{> components/common/wallet-buttons}}
+                </div>
+            {{/if}}
+        </div>
+        <div class="product__foot desktop-view">
+            <a href="#" class="product__link" data-reveal-id="popup-wishlist">
+                <svg>
+                    <use href="#icon-popup-wishlist"></use>
+                </svg>       
+            </a>
+        </div>
+    {{/or}}
+</div>
+{{#or customer (unless settings.hide_price_from_guests)}}
+    <div class="product__foot mobile-view">
+        <a href="#" class="product__link" data-reveal-id="popup-wishlist">
+            <svg width="17" height="15" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.49992 14.939L7.58013 14.1121C6.19874 12.8589 5.05638 11.782 4.15304 10.8815C3.24971 9.98076 2.53388 9.17917 2.00554 8.47667C1.47721 7.77431 1.10811 7.13354 0.898252 6.55437C0.688252 5.97535 0.583252 5.38778 0.583252 4.79167C0.583252 3.60903 0.982002 2.61889 1.7795 1.82125C2.57714 1.02375 3.56728 0.625 4.74992 0.625C5.47742 0.625 6.16492 0.795139 6.81242 1.13542C7.45992 1.47569 8.02242 1.96368 8.49992 2.59938C8.97742 1.96368 9.53992 1.47569 10.1874 1.13542C10.8349 0.795139 11.5224 0.625 12.2499 0.625C13.4326 0.625 14.4227 1.02375 15.2203 1.82125C16.0178 2.61889 16.4166 3.60903 16.4166 4.79167C16.4166 5.38778 16.3116 5.97535 16.1016 6.55437C15.8917 7.13354 15.5226 7.77431 14.9943 8.47667C14.466 9.17917 13.7514 9.98076 12.8508 10.8815C11.9502 11.782 10.8065 12.8589 9.41971 14.1121L8.49992 14.939ZM8.49992 13.25C9.83325 12.0503 10.9305 11.0219 11.7916 10.165C12.6527 9.3082 13.3333 8.56382 13.8333 7.93188C14.3333 7.29993 14.6805 6.73875 14.8749 6.24833C15.0694 5.75806 15.1666 5.2725 15.1666 4.79167C15.1666 3.95833 14.8888 3.26389 14.3333 2.70833C13.7777 2.15278 13.0833 1.875 12.2499 1.875C11.5919 1.875 10.9837 2.06167 10.4253 2.435C9.86714 2.80847 9.42513 3.32799 9.09929 3.99354H7.90054C7.56929 3.32257 7.12589 2.80174 6.57034 2.43104C6.01478 2.06035 5.40797 1.875 4.74992 1.875C3.92186 1.875 3.22874 2.15278 2.67054 2.70833C2.11235 3.26389 1.83325 3.95833 1.83325 4.79167C1.83325 5.2725 1.93047 5.75806 2.12492 6.24833C2.31936 6.73875 2.66659 7.29993 3.16659 7.93188C3.66659 8.56382 4.34714 9.30688 5.20825 10.161C6.06936 11.0152 7.16658 12.0449 8.49992 13.25Z" fill="#231F20"/></svg>            
+            {{lang 'products.save_to_shopping_list'}}
+        </a>
+    </div>
+{{/or}}

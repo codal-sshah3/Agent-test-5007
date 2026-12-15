@@ -1,0 +1,61 @@
+{{#partial "page"}} 
+
+<main class="page">
+    <div class="shell">
+      {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+	  {{#unless theme_settings.hide_page_heading }}
+      <div class="page-header page-header--plp">
+        <div class="page-header_content">
+          <h1 class="page-heading">{{ page.title }}</h1>
+          {{#replace '%%Syndicate%%' page.content}} 
+            <div class="rss_feed">{{> components/page/rss_feed}}</div>
+          {{else}}
+            <p>{{{page.content}}}</p>
+          {{/replace}}
+        </div>
+      </div>
+    {{/unless}} 
+    </div>
+    {{{region name="page_builder_content"}}}
+    {{{region name="full_width_region_01"}}}
+    <div class="shell">
+      {{{region name="contained_region_01"}}}
+    </div>
+    {{{region name="full_width_region_02"}}}
+    <div class="shell">
+      {{{region name="contained_region_02"}}}
+    </div>
+  
+    
+
+    {{{region name="full_width_region_03"}}}
+    <div class="shell">
+      {{{region name="contained_region_03"}}}
+    </div>
+    {{{region name="full_width_region_04"}}}
+    <div class="shell">
+      {{{region name="contained_region_04"}}}
+    </div>
+
+	{{{region name="full_width_region_05"}}}
+    <div class="shell">
+      {{{region name="contained_region_05"}}}
+    </div>
+    {{{region name="full_width_region_06"}}}
+    <div class="shell">
+      {{{region name="contained_region_06"}}}
+    </div>
+  
+    {{#if page.feed}}
+    <ul>
+      {{#each page.feed}}
+      <li>
+        <h6><a href="{{url}}" target="_blank">{{title}}</a></h6>
+        <p>{{content}}</p>
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+</main>
+{{/partial}}
+{{> layout/base}}

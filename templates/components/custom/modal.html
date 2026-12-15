@@ -1,0 +1,186 @@
+<div class="reveal-modal popup-alt modal" data-reveal aria-hidden="true" role="dialog" id="popup-wishlist">
+    <button type="button" class="close-reveal-modal">
+        <img src="{{cdn 'webdav:close.svg'}}" alt="" width="18" height="18" >
+    </button>
+
+    <h2 class="popup__title">{{lang 'products.save_to_shopping_list'}}</h2>
+
+    <div class="popup__content">
+        <div class="radios-list">
+            <form>
+            <ul></ul>
+            </form>
+        </div>
+
+        <div class="popup__link">
+            <a href="#popup-create-wishlist" class="link js-link-popup" popup-create-wishlist>
+                <img src="{{cdn 'webdav:ico-plus.svg'}}" alt="" width="14" height="13">
+                Create new list
+            </a>
+        </div>
+    </div>
+
+    <div class="popup__actions">
+        <button type="submit" class="button button-primary icon--right"> Save <svg><use xlink:href="#icon-right-arrow"></use></svg></button>
+    </div>
+</div>
+
+<div class="popup-alt reveal-modal modal" data-reveal aria-hidden="true" role="dialog" id="popup-create-wishlist">
+    <button type="button" class="close-reveal-modal">
+        <img src="{{cdn 'webdav:close.svg'}}" alt="" width="18" height="18" >
+    </button>
+
+    <h2 class="popup__title">{{lang 'products.save_to_shopping_list'}}</h2>
+    <form id="shopping-list-form" name="shopping-list-form">
+    <div class="popup__content">
+            <div class="popup__controls">
+                <label for="field-name" class="hidden">Name *</label>
+                <input type="text" id="shopping-list-field" class="popup__field" placeholder="Name *" oninvalid="setCustomValidity('Enter a List name')" onchange="try{setCustomValidity('')}catch(e){}" required="">
+                
+            </div>
+    </div>
+
+    <div class="popup__actions popup__actions--alt">
+        <button type="submit" class="button button-primary icon--right"> Create <svg><use xlink:href="#icon-right-arrow"></use></svg></button>
+    </div>
+</form>
+</div>
+
+<div class="popup-alt reveal-modal modal" data-reveal aria-hidden="true" role="dialog" id="popup-success">
+    <button type="button" class="close-reveal-modal">
+        <img src="{{cdn 'webdav:close.svg'}}" alt="" width="18" height="18" >
+    </button>
+
+    <h2 class="popup__title">Saved to <svg><use xlink:href="#icon-check" /></svg></h2>
+
+    <div class="popup__actions popup__actions--alt">
+        <a href="/#/shoppingLists" class="button button-primary--alt icon--right">
+            View List
+            <svg style="fill: #0079C1">
+                <use xlink:href="#icon-right-arrow"></use>
+            </svg>
+        </a>
+        <a href="#" class="button button-primary icon--right close-reveal-modal">
+            Continue Shopping
+            <svg><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+    </div>
+</div>
+
+<div class="popup-alt reveal-modal modal" data-reveal aria-hidden="true" role="dialog" id="popup-add-to-cart">
+    <button type="button" class="close-reveal-modal">
+        <img src="{{cdn 'webdav:close.svg'}}" alt="" width="18" height="18" >
+    </button>
+
+    <h2 class="popup__title">
+        Added to cart
+
+        <img src="{{cdn 'webdav:check2.svg'}}" alt="" width="16" height="12">
+    </h2>
+
+    <div class="popup__content">
+        <div class="product-alt product-alt--popup">
+            <p>Enjoy <strong>free shipping</strong> on orders over ${{theme_settings.free_shipping_threshold}}!</p>
+            <div class="product__image">
+                <figure>
+                    <a href="#">
+                        <img src="{{cdn 'webdav:product-img25.png'}}" alt="Product image" {{!--width="367" height="367" --}}>
+                    </a>
+                </figure>
+            </div>
+           
+            <div class="product__content">
+                <h5 class="product__title">{{product.title}}</h5>
+
+                {{#each product.options}}
+                    <p>{{display_name}}:
+                       <span>{{label}}</span>
+                    </p>
+                {{/each}}
+
+                <span class="product__price">{{product.price.without_tax.formatted}}</span>
+            </div> 
+        </div>
+    </div>
+
+    <div class="popup__actions popup__actions--alt">
+        <a href="{{urls.cart}}" class="button button-primary--alt icon--right">
+            {{lang 'cart.preview.view_cart'}} <span>(<span class="cart-count-btn">0</span>)</span>
+            <svg style="fill: #0079C1">
+                <use
+                 xlink:href="#icon-right-arrow"></use>
+            </svg>
+        </a>
+
+        <a href="{{urls.checkout.single_address}}" class="button button-primary icon--right">
+            {{lang 'checkout.title'}}
+            <svg><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+    </div>
+    <div class="popup__continue-button-container">
+        <a href="/shop-all-categories/" class="popup__continue-button">
+            {{lang 'cart.added_to_cart.continue_shopping'}}
+        </a>
+    </div>
+</div>
+<div id="popup-pairs-cart" class="popup-alt reveal-modal modal" data-reveal aria-hidden="true" role="dialog">
+    <button type="button" class="close-reveal-modal">
+        <img src="{{cdn 'webdav:close.svg'}}" alt="Close" width="16" height="16">
+    </button>
+    
+    <h2 class="popup__title">
+        {{lang 'cart.added_to_cart.label'}}
+        <img src="{{cdn 'webdav:check2.svg'}}" alt="" width="16" height="12">
+    </h2>
+
+    <div class="popup__content">
+        <div class="product-list">
+            <div class="product-alt product-alt--popup" id="pairs-product-template" style="display:none;">
+                <div class="product__image">
+                    <img src="" alt="">
+                </div>
+                <div class="product__content">
+                    <h5 class="product__title"></h5>
+                    {{#each product.options}}
+                        <p>{{lang 'page.rss.products.type'}}:
+                        <span class="variant-name">{{type}}</span>
+                        </p>
+                        <p>{{display_name}}:
+                        <span class="variant-name">
+                            {{#each values}}
+                                {{#if selected}}
+                                    {{label}}
+                                {{/if}}
+                            {{/each}}
+                        </span>
+                        </p>
+                    {{/each}}
+                    <span class="product__price"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="subtotal">
+            <div class="subtotal-txt">{{lang 'optimized_checkout.cart.subtotal_text'}} (<span id="pairs-count">0</span>)</div>
+            <span id="pairs-subtotal"></span>
+        </div>
+    </div>
+
+    <div class="popup__actions popup__actions--alt">
+        <a href="{{urls.cart}}" class="button button-primary--alt icon--right">
+            {{lang 'cart.preview.view_cart'}} (<span id="pairs-count-btn">0</span>)
+            <svg class="icon icon--arrow"><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+
+        <a href="{{urls.checkout.single_address}}" class="button button-primary icon--right">
+            {{lang 'checkout.title'}}
+            <svg class="icon icon--arrow"><use xlink:href="#icon-right-arrow"></use></svg>
+        </a>
+    </div>
+
+    <div class="popup__continue-button-container">
+        <a href="/shop-all-categories/" class="popup__continue-button">
+            {{lang 'cart.added_to_cart.continue_shopping'}}
+        </a>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+.page > .shell nav,
+#main-content[data-page] .shell nav{
+	@include breakpoint-up(tablet) {
+		height:4.4rem; 
+	}
+	height:4.2rem; 
+	margin-bottom:4rem;
+}
+ol.breadcrumbs {
+	margin: 2.4rem 0;
+	display: inline-block;
+	text-align: left;
+	.breadcrumb::before {
+		content: unset;
+	}
+	.breadcrumb {
+		color: stencilColor(c-primary-black);
+		text-decoration: none;
+		font-family: inherit;
+		font-size: 1.4rem;
+		height: 2.2rem;
+		display: inline;
+		white-space: wrap;
+		text-align: left;
+		&:last-child {
+			@include breakpoint-up(tablet) {
+				color: stencilColor(c-neutral-grey);
+			}
+			span {
+				border-bottom: unset;
+			}
+		}
+		a {
+			color: inherit;
+		}
+		span {
+			border-bottom: 1px solid stencilColor(c-neutral-grey);
+			font-size: 12px;
+			line-height: 150%;
+			font-family: stencilFontFamily('body-font');
+		}
+		svg {
+			margin: 0 1rem;
+			vertical-align: bottom;
+			position: relative;
+			bottom: 0.4rem;
+			@include breakpoint-down(tablet) {
+			margin-left: 6px;
+			}
+		}
+	}
+	@include breakpoint-down(tablet) {
+		.breadcrumb:not(:last-child) {
+			display: none;
+		}
+		.breadcrumb {
+			&:last-child {
+				text-decoration: none;
+				font-family: inherit;
+				font-size: 1.4rem;
+				border-bottom: 1px solid stencilColor(c-neutral-grey);
+				height: 2.2rem;
+				display: inline;
+				white-space: wrap;
+				text-align: left;
+				a {
+					display: inline-flex;
+					align-items: center;
+				}
+			}
+
+			svg {
+				transform: rotate(180deg);
+				margin-right: 8px;
+				vertical-align: bottom;
+				position: relative;
+				bottom: 0;
+			}
+		}
+	}
+	a {
+		text-decoration: none;
+	}
+}
+
+div.body[data-page='sds'],
+div.body[data-page='brochures'],
+div.body[data-page='instructions'] {
+	nav[aria-label='Breadcrumb'] {
+		max-width: 1512px;
+		margin: 0 auto;
+		padding: 0px 18px;
+
+		@include breakpoint('medium') {
+			padding: 0px 64px;
+		}
+
+		ol.breadcrumbs {
+			margin-bottom: 0px;
+		}
+	}
+}

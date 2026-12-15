@@ -1,0 +1,83 @@
+
+[data-page="pages-auth-forgot-password"], [data-page="pages-auth-new-password"] {
+	.form__controls {
+	  max-width: 448px;
+	  margin: 0 auto;
+	}
+	p,
+	form,
+	h2 {
+	  text-align: center;
+	}
+	.form-inlineMessage {
+		text-align: left;
+	}
+	@include breakpoint-down(tablet) {
+		h2{
+			font-size: 2.8rem;
+		}
+	}
+	%form-typography {
+		color: stencilColor(c-primary-black);
+		font-size: 1.5rem;
+		line-height: 1.5333;
+	}
+	h2 {
+	  margin-bottom: 4.8rem;
+	}
+	h2 + p{
+			margin-bottom: 4rem;
+	}
+
+	input[type="submit"] {
+	  width: 17.5rem;
+	  height: 4.8rem;
+	  margin: 0 auto;
+	}
+
+  
+	.form__controls {
+	  margin-bottom: 2rem;
+	  position: relative;
+	}
+  
+	.form__label {
+	  @extend %form-typography;
+  
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  pointer-events: none;
+	  transform: translateY(1.1rem);
+	  transition: font-size .4s, transform .4s;
+	  &:has(+ :required) {
+		&:after {
+		  content: " *";
+		  color: stencilColor(c-red);
+		}
+	  }
+  
+	  &:has(+ :where(input, textarea, select):focus, + :where(input, textarea, select):not(:placeholder-shown)) {
+		font-size: 1rem;
+		line-height: 1;
+		transform: translateY(0);
+	  }
+	}
+  
+	.field {
+	  @extend %form-typography;
+	  appearance: none;
+	  display: inline-block;
+	  width: 100%;
+	  border: none;
+	  border-bottom: 2px solid stencilColor(c-base);
+	  border-radius: 0;
+	  padding-block: 1.1rem;
+	  background: none;
+  
+	  &.field--textarea {
+		height: 9.6rem;
+		resize: none;
+	  }
+	}
+  }  

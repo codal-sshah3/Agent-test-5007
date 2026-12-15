@@ -1,0 +1,154 @@
+// Typesense quick search results (POC)
+// Rendered by assets/js/theme/global/typesense-quick-search.js into the
+// existing header overlay: .search-overlay .search__wrapper .quickSearchResults
+
+.quickSearch-typesense {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 4rem;
+
+    @include breakpoint-down(tablet) {
+        grid-template-columns: 1fr;
+        gap: 3.2rem;
+    }
+
+    // The part the shopper typed, e.g. "<strong>por</strong>celain"
+    .list-links strong {
+        font-weight: 700;
+        color: stencilColor('c-primary-black');
+    }
+}
+
+.quickSearchResults .quickSearch-products__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    margin-bottom: 2.4rem;
+
+    h4 {
+        margin-bottom: 0;
+    }
+}
+
+.quickSearch-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+
+    @include breakpoint-down(small-desktop) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include breakpoint-down(tablet) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.quickSearch-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+    padding: 1.2rem 1.2rem 1.6rem;
+    border-radius: 1.2rem;
+    background-color: #f8f8f8;
+    color: stencilColor('c-primary-black');
+    text-decoration: none;
+
+    &:hover .quickSearch-card__name {
+        text-decoration: underline;
+    }
+}
+
+.quickSearch-card__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    margin-bottom: 0.4rem;
+    border-radius: 0.8rem;
+    background-color: stencilColor('c-white');
+    overflow: hidden;
+
+    img {
+        width: 85%;
+        height: 85%;
+        object-fit: contain;
+    }
+}
+
+.quickSearch-card__sku {
+    font-size: 1.2rem;
+    color: stencilColor('c-neutral-grey');
+}
+
+.quickSearch-card__name {
+    font-size: 1.4rem;
+    line-height: 1.4;
+}
+
+.quickSearch-card__price {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+// "Articles & Resources": blog posts, pages, PDFs and FAQs
+.quickSearch-cards + .quickSearch-content {
+    margin-top: 3.2rem;
+}
+
+.quickSearchResults .quickSearch-content h4 {
+    margin-bottom: 1.6rem;
+}
+
+.quickSearch-content__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 2.4rem;
+
+    @include breakpoint-down(tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.quickSearch-content__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem 0;
+    border-top: 0.1rem solid stencilColor('c-tint-dark-blue');
+    color: stencilColor('c-primary-black');
+    text-decoration: none;
+
+    &:hover .quickSearch-content__title {
+        text-decoration: underline;
+    }
+}
+
+.quickSearch-content__meta {
+    font-size: 1.2rem;
+    color: stencilColor('c-neutral-grey');
+}
+
+.quickSearch-content__title {
+    font-size: 1.4rem;
+    line-height: 1.4;
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.quickSearch-card__discontinued {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}

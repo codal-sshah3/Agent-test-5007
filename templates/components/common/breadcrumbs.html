@@ -1,0 +1,76 @@
+{{#unless theme_settings.hide_breadcrumbs }}
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+            {{#gt breadcrumbs.length 1 }}
+                {{#each breadcrumbs}}
+                    <li class="breadcrumb {{#if @last}}is-active{{/if}}">
+                        {{#if @last }}
+                            {{#if name "==" "Your Cart" }}
+                            <a href="{{#with (first (last ../breadcrumbs 2))}}{{url}}{{/with}}">
+                                <svg width="7" height="10" viewBox="0 0 7 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4.78849 5.00003L0.955154 1.1667L1.83328 0.288574L6.54474 5.00003L1.83328 9.71149L0.955154 8.83337L4.78849 5.00003Z" fill="#231F20"/>
+                                    </svg>
+                            </a>
+                            <span>Cart</span>{{else}}
+                            <a href="{{#with (first (last ../breadcrumbs 2))}}{{url}}{{/with}}">
+                                <svg width="7" height="10" viewBox="0 0 7 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4.78849 5.00003L0.955154 1.1667L1.83328 0.288574L6.54474 5.00003L1.83328 9.71149L0.955154 8.83337L4.78849 5.00003Z" fill="#231F20"/>
+                                    </svg>
+                            <span>
+                                <span class="hidden-xs"> 
+                                {{name}}
+                                </span>
+                                 <span class="visible-xs-block">
+                                    {{#with (first (last ../breadcrumbs 2))}}{{name}}{{/with}}
+                                 </span>
+                            </span>
+                        </a>
+                            {{/if}} 
+                        {{else}}
+                            <a class="breadcrumb-label"
+                            href="{{url}}"
+                            aria-current="page"
+                            >
+                            {{#unless @first}} <svg width="7" height="10" viewBox="0 0 7 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4.78849 5.00003L0.955154 1.1667L1.83328 0.288574L6.54474 5.00003L1.83328 9.71149L0.955154 8.83337L4.78849 5.00003Z" fill="#231F20"/>
+                                </svg>
+                                 {{/unless}}
+                                <span>{{name}}</span>
+                            </a>
+                        {{/if}}
+                    </li>
+                {{/each}}
+            {{else}}
+                {{#each breadcrumbs}}
+                    <li class="breadcrumb is-active">
+                        <a class="breadcrumb-label"
+                            href="{{url}}"
+                        >
+                            <span>{{name}}</span>
+                        </a>
+                    </li>
+                {{/each}}
+            {{/gt}}
+        </ol>
+    </nav>
+{{/unless}}
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement":
+    [
+        {{#each breadcrumbs}}
+        {
+            "@type": "ListItem",
+            "position": {{add @index 1}},
+            "item": {
+                "@id": {{{JSONstringify url}}},
+                "name": {{{JSONstringify name}}}
+            }
+        }{{#unless @last}},{{/unless}}
+        {{/each}}
+    ]
+}
+</script>

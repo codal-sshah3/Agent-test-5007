@@ -1,0 +1,45 @@
+{{assignVar "price" product.price.without_tax.value}}
+
+{{#each product-variant-metafields.edges}} 
+   {{#each node.metafields.edges}}
+      {{#if node.key '==' "list_price"}}                                     
+         {{#if (getVar "price") '==' node.value}}
+            {{assignVar "showDiscount" "false"}}
+         {{else}}                        
+            {{#gt (getVar "price") node.value}}     
+               {{assignVar "showDiscount" "false"}}
+            {{else}}               
+               {{assignVar "showDiscount" "true"}}
+            {{/gt}}                        
+         {{/if}}               
+      {{/if}}
+   {{/each}}
+{{/each}}
+
+<div class="special__price">
+   {{#each product-variant-metafields.edges}} 
+      {{#each node.metafields.edges}}
+         {{#if node.key '==' "list_price"}}                                     
+            {{#if (getVar "price") '==' node.value}}
+            {{else}}                        
+               {{#gt (getVar "price") node.value}}     
+               {{else}}               
+                  <span class="{{#unless @first}}hidden{{/unless}}" data-sku="{{../node.sku}}" data-id="{{../node.options.edges.[0].node.values.edges.[0].node.entityId}}">{{node.value}}</span>
+               {{/gt}}                        
+            {{/if}}               
+         {{/if}}
+      {{/each}}
+   {{/each}}
+</div>
+
+{{#each product-variant-metafields.edges}} 
+   {{#each node.metafields.edges}}
+      {{#if node.key '==' "list_price"}}
+         {{#if (getVar "showDiscount") '===' 'true'}}
+            <p class="product__discount">{{../../line}}</p>
+         {{/if}}
+      {{/if}}
+   {{/each}}
+{{/each}}
+
+

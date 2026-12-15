@@ -1,0 +1,185 @@
+/*:root {
+	--c-base: #707170;
+	--c-black : #000;
+	--c-white: #fff;
+	--c-red: #c60c46;
+	--c-off-white: #e6f2f9;
+	--c-primary-blue: #003d5e;
+	--c-primary-blue-light: #0079c1;
+	--remz-html: 62.5%;
+	--font-base: 1.5rem;
+	--fontweight-base: 400;
+	--lh-base: 1.5;
+	--gothic: 'trade-gothic-next';
+	--t-duration: 0.4s;
+}*/
+$breakpoints: (
+	mobile-small: 374px,
+	mobile-medium: 565px,
+	mobile: 767px,
+	tablet: 1023px,
+	small-desktop: 1199px,
+);
+
+@function breakpoint-next($name, $breakpoints: $breakpoints, $breakpoint-names: map-keys($breakpoints)) {
+	$n: index($breakpoint-names, $name);
+	@return if($n != null and $n < length($breakpoint-names), nth($breakpoint-names, $n + 1), null);
+}
+
+@function breakpoint-min($name, $breakpoints: $breakpoints) {
+	$min: map-get($breakpoints, $name);
+	@return if($min != 0, $min + 0.02, null);
+}
+@function breakpoint-max($name, $breakpoints: $breakpoints) {
+	$max: map-get($breakpoints, $name);
+	@return if($max != 0, $max, null);
+}
+@mixin clearfix {
+	content: '';
+	line-height: 0;
+	display: table;
+	clear: both;
+}
+@mixin breakpoint-down($name, $breakpoints: $breakpoints) {
+	$max: breakpoint-max($name, $breakpoints);
+
+	@media (max-width: $max) {
+		@content;
+	}
+}
+@mixin breakpoint-up($name, $breakpoints: $breakpoints) {
+	$min: breakpoint-max($name, $breakpoints);
+
+	@media (min-width: $min) {
+		@content;
+	}
+}
+
+@mixin breakpoint-between($lower, $upper, $breakpoints: $breakpoints) {
+	$min: breakpoint-min($lower, $breakpoints);
+	$max: breakpoint-max($upper, $breakpoints);
+
+	@media (min-width: $min) and (max-width: $max) {
+		@content;
+	}
+}
+html {
+	//base 10
+	font-size: 62.5%;
+}
+body {
+	background-color: stencilColor('c-white');
+    font-weight: stencilNumber('fontweight-base');
+    font-size: stencilString('font-base');
+	padding-top: 0px;
+	margin-top: 0 !important;
+	&.is-fixed {
+		overflow: hidden;
+	}
+}
+ul {
+	list-style-type: none;
+}
+a {
+	color: inherit;
+	text-decoration: underline;
+
+	@media (hover: hover) {
+		&:where(:hover, :focus-visible) {
+			text-decoration: none;
+		}
+	}
+	&:hover,  
+	&:focus {
+		color: inherit;
+	}
+
+	&[href^='tel'] {
+		text-decoration: none;
+	}
+}
+
+.shell {
+  --shell-gutter: 1.8rem;
+  padding-inline: var(--shell-gutter);
+
+  --shell-max-width: 138rem;
+  max-width: calc(var(--shell-max-width) + var(--shell-gutter) * 2);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.nav {
+	> ul {
+		display: flex;
+		gap: 3.4rem;
+		font-size: 1.5rem;
+		list-style-type: none;
+		color: stencilColor('c-black');
+		font-weight: 600;
+		@include breakpoint-down(small-desktop) {
+			gap: 2rem;
+		}
+		@include breakpoint-down(tablet) {
+			display: block;
+			margin: 0 -1.9rem;
+		}
+	}
+}
+.wrapper {
+	position: relative;
+	min-height: 100vh;
+	overflow: hidden;
+}
+.is-hidden-mobile {
+	@include breakpoint-down(tablet) {
+		display: none !important;
+	}
+}
+
+div:not([data-content-region], .header__menu){
+	h1, h2, h3, h4, h5, h6{
+		margin-top: 0px;
+		//color: stencilColor(c-primary-blue-light);
+		font-family: stencilFontFamily('gothic');
+		font-weight: 800;
+		text-transform: inherit;
+	}
+	h1{
+		font-size: 3.2rem;
+	}
+	h2{
+		font-size: 2.4rem;
+	}
+	h3{
+		font-size: 2.0rem;
+	}
+	h4{
+		font-size: 1.6rem;
+	}
+	h5{
+		font-size: 1.4rem;
+	}
+	p{
+		font-weight: 400;
+		font-size: 1.5rem;
+		line-height:1.5;
+	}
+}
+.slider.slider-a {
+	position: absolute;
+	right: 9999px;
+	opacity: 0;
+	visibility: hidden;
+}
+.container {
+	padding: 0;
+	max-width: 100%;
+} 
+.page-header{
+	font-size: 4.8rem;
+	@include breakpoint-down(tablet) {
+		font-size: 3.2rem;
+	}
+	
+}

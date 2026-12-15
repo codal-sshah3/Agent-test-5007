@@ -1,0 +1,123 @@
+#perfect-pairs-section {
+    background-color: #F8F8F8;
+    border: solid 1px #E6ECEF;
+
+    .row {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+
+        @media (max-width: 1200px) {
+            flex-direction: column;
+        }
+    }
+
+    .heading-container {
+        min-width: 214px;
+
+        @media (max-width: 1200px) {
+            align-self: start;
+            min-width: 0;
+        }
+    }
+
+    a {
+        text-decoration: none;
+        width: 100%;
+    }
+
+    .card-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background-color: #FFFFFF;
+        padding: 14.5px;
+        border: solid 2px #0079C1;
+
+        @media (max-width: 1200px) {
+            width: 100%;
+        }
+
+        @media (min-width: 1200px) and (max-width: 1400px) {
+            svg {
+                display: none;
+            }
+        }
+
+        img {
+            max-height: 88px;
+        }
+    }
+
+    .product-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        max-width: 128px;
+
+        @media (max-width: 1200px) {
+            max-width: none;
+        }
+
+        .title {
+            text-transform: uppercase;
+            font-weight: 800;
+            font-size: 14px;
+            line-height: 18.2px;
+            margin-bottom: 0;
+            min-height: 55px;
+            max-width: 128px;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-clamp: 3;
+        }
+
+        .sku {
+            font-size: 12px;
+            line-height: 18px;
+        }
+
+        .price {
+            font-size: 14px;
+            line-height: 21px;
+            color: #0079C1;
+        }
+    }
+
+    .card-icon {
+        @media (max-width: 1200px) {
+            margin-left: auto;
+        }
+    }
+
+    .price-add-to-cart {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-width: 474px;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        h2, h3 {
+            font-weight: 700;
+            margin: 0;
+            min-width: 90px;
+        }
+
+        button {
+            width: auto;
+            margin: 0;
+            padding: 16.5px 32px;
+            font-size: 15px;
+            line-height: 22.5px;
+        }
+    }
+}

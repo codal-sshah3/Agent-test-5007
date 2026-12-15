@@ -1,0 +1,38 @@
+.hoz-list-widget {
+  @extend .media-list-widget;
+  .hoz-listing-container {
+    @extend .media-list-item__container;
+    @extend .shell;
+    .hoz-list-item {
+      border: 1px solid #E6ECEF;
+      background: #F8F8F8;
+      img{
+        height: 11.2rem;
+        width: 11.2rem;
+        margin-right: auto;
+      }
+      @extend .media-list-item;
+      display: flex;
+        gap: 3.2rem;
+      .hoz-list-item__content {
+        @extend .media-list-item__content;
+        @extend h4;
+        
+      }
+      .hoz-list-item__content + .button-primary{
+        min-height: 4.8rem;
+        min-width: 14.8rem;
+        max-width: 14.8rem;
+        margin-right: auto; 
+        svg{
+          min-width: 14px;
+          height: 14px;
+          margin-left: 0 !important;
+        }
+      }
+      .hoz-list-item__link{
+        @extend .media-list-item__link;
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<div class="form-field" data-product-attribute="set-select">
+    <div class="js-select product-select" name="attribute[{{this.id}}]" id="attribute_select_{{id}}" {{#if required}}required{{/if}}>
+        <select name="attribute[{{this.id}}]" id="attribute_select_{{id}}" {{#if required}}required{{/if}}>
+            {{#each this.values}}
+            
+            <option {{#if @index '==' 0 }}selected data-default{{/if}}{{#each ../variantids.data.site.product.variants.edges}}{{#each node.options.edges}}{{#each node.values.edges}}
+            {{#if node.entityId '==' ../../../id}} variantId="{{../../node.entityId}}"
+            sku="{{../../node.sku}}"
+            {{/if}}{{/each}}{{/each}}{{/each}}data-product-attribute-value="{{id}}" value="{{id}}">{{label}}</option>
+        {{/each}}
+        </select>
+      </div>

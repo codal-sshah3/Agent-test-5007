@@ -1,0 +1,31 @@
+---
+blog:
+  posts:
+    limit: 5
+    pages: 3
+    summary: 200
+---
+
+{{#partial "page"}}
+<div class="shell">
+{{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+</div>
+<main class="page ask-the-experts">
+	<section class="sectionBlock top">
+		<article class="sectionColumn">
+			<h1 class="title">{{page.title}}</h1>
+            {{region name="region_widget_header"}}
+		</article>
+		{{region name="region_widget_content"}}
+	</section>
+	<section class="sectionBlock content">		
+        {{region name="region_widget_body"}}
+	</section>
+
+	<section class="sectionBlock bottom">
+	 	{{region name="region_widget_footer"}}
+	 	{{region name="region_widget_footer__contained"}}
+	</div>
+</main>
+
+{{/partial}} {{> layout/base}}

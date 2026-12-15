@@ -1,0 +1,42 @@
+.blog .blog-post {
+  .blog-takeaways {
+    display: flex;
+    flex-wrap: wrap;
+    @include breakpoint-up(tablet) {
+      gap: 1.2rem;
+    }
+    gap: 3.2rem;
+    background: stencilColor(c-light-grey);
+    margin: 0 auto;
+    padding: 3rem;
+    @include breakpoint-up(tablet) {
+      //width: 80rem;
+    }
+    @extend .grid__col--size-2;
+    $headings: h1 h2 h3 h4 h5 h6;
+
+    @each $heading in $headings {
+      #{$heading} {
+        color: stencilColor(c-primary-blue-light);
+        width: 100%;
+        text-transform: uppercase;
+        font-family: stencilFontFamily(gothic);
+        font-size: 2rem;
+        font-weight: 800;
+      }
+    }
+    ul {
+      margin: 0;
+      color: stencilColor(c-base);
+      li {
+        &:before {
+          top: 0.5rem;
+        }
+      }
+      li ~ li {
+        margin-top: 2rem;
+        font-size: 1.5rem;
+      }
+    }
+  }
+}

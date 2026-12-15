@@ -1,0 +1,47 @@
+<div class="section__bar">
+    <div class="section__bar-content">
+        <h6 class="section__label">{{lang 'products.featured' }}</h6>
+        <h2>{{lang 'page.rss.products.featured.heading_light'}}<strong>{{lang 'page.rss.products.featured.heading_bold'}}</strong>
+        </h2>
+    </div>
+</div>
+<div class="section__bar-aside">
+    <a href="/shop-all-categories" class="button button-primary--alt icon--right">
+        {{lang 'nosto_product_carousel.cta_button'}}
+        <svg>
+            <use xlink:href="#icon-right-arrow"></use>
+        </svg>
+    </a>
+</div>
+<ul class="productCarousel productGrid--maxCol{{ columns }}" data-product-type="featured"
+    data-list-name="Featured Products"
+    data-slick='{
+        "infinite": false,
+        "mobileFirst": true,
+        "slidesToShow": 1,
+        "slidesToScroll": 1,
+        "slide": "[data-product-slide]",
+        "responsive": [
+            {
+                "breakpoint": 800,
+                "settings": {
+                    "slidesToShow": {{ columns }},
+                    "slidesToScroll": 1
+                }
+            },
+            {
+                "breakpoint": 550,
+                "settings": {
+                    "slidesToShow": 3,
+                    "slidesToScroll": 1
+                }
+            }
+        ]
+    }'>
+    {{#each products}}
+    <li class="product" data-product-slide>
+        {{>components/products/card settings=../settings theme_settings=../theme_settings customer=../customer
+        event="list" position=(add @index 1)}}
+    </li>
+    {{/each}}
+</ul>

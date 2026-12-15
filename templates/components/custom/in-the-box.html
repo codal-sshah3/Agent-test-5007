@@ -1,0 +1,49 @@
+  <div class="productView-inTheBox grid__col grid__col--size-2">
+
+  {{assignVar "variantBox" "false"}}
+
+  {{#gt product.options.length 0}}
+    {{#each product.options.[0].values}}
+      {{#if selected '==' true}}
+        {{assignVar "activeOption" id}}
+      {{/if}}
+    {{/each}}
+
+    {{#contains (pluck product.options.[0].values "selected") true}}
+    {{else}}
+      {{assignVar "activeOption" product.options.[0].values.[0].id}}
+    {{/contains}}
+  {{/gt}}
+
+  {{#each gql.data.site.product.variants.edges}}
+    {{#each node.metafields.edges}}
+      {{#each ../node.options.edges}}
+        {{#each node.values.edges}}
+          {{#if node.entityId '==' (getVar "activeOption")}}
+            {{#if ../../node.key '==' "in_the_box"}}
+              {{assignVar "variantBox" "true"}}
+
+              <p class="in-the-box-title">{{lang "products.box-label"}}</p>
+              {{{../../node.value}}}
+
+            {{/if}}
+          {{/if}}
+        {{/each}}
+      {{/each}}
+    {{/each}}
+  {{/each}}
+
+  {{#if "false" '==' (getVar "variantBox")}}
+
+    {{#each gql.data.site.product.metafields.edges}}
+      {{#if node.key '==' "in_the_box"}}
+
+        <p class="in-the-box-title">{{lang "products.box-label"}}</p>
+        {{{node.value}}}
+
+      {{/if}}
+    {{/each}}
+
+  {{/if}}
+
+  </div>

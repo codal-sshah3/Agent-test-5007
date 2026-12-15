@@ -1,0 +1,60 @@
+.blogListingCta {
+	width: 100%;
+	padding: 20px;
+	background-color: stencilColor('color-white');
+	position: relative;
+
+	a.ctaLink {
+		position: absolute;
+		top: 50%;
+		left:50%;
+		transform: translate(-50%, -50%);
+		height: 100%;
+		width: 100%;
+		z-index: 1;
+		cursor: pointer;
+	}
+
+	div.image {
+		width: 48px;
+		height: 56px;
+
+		svg,
+		img {
+			height: 100%;
+			width: 100%;
+			object-fit: contain;
+		}
+	}
+
+	.title {
+		color: stencilColor('c-primary-blue-light');
+		font-family: stencilFontFamily('headings-font');
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 800;
+		margin: 20px 0 4px 0;
+	}
+
+	.text {
+		margin: 0 0 20px 0;
+		color: #707170;
+		font-family: stencilFontFamily('body-font');
+		font-size: 15px;
+		font-style: normal;
+		font-weight: 400;
+	}
+
+	.action {
+		color:  stencilColor('c-red');
+		font-family: stencilFontFamily('body-font');
+        text-decoration: none;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 600;
+	}
+
+	& + .blogListingCta {
+		margin-top: 20px;
+	}
+}

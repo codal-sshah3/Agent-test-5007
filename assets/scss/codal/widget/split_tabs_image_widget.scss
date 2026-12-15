@@ -1,0 +1,133 @@
+.tab-display-container.section-tabs{
+  padding: 0;
+  .tab-section-container{
+    padding: 0;
+  }
+  .section__bar-aside{
+    text-align: end;
+    p{
+      text-align: justify;
+    }
+  }
+  .button{
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 1.9rem;
+    text-decoration: none;
+    appearance: none;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: #231f20;
+    border-radius: 10rem;
+    padding: 1.3rem 1.4rem 1.3rem;
+    border: 0.1rem solid;
+    border-top-color: currentcolor;
+    border-right-color: currentcolor;
+    border-bottom-color: currentcolor;
+    border-left-color: currentcolor;
+    border-color: #707170;
+    transition: border-color var(--t-duration) ease-in-out;
+  }
+  .tabs__nav{
+    margin-bottom: 6rem;
+    @include breakpoint-down(tablet) {
+      margin-bottom: 4rem;
+    }
+    &:after{
+      top: calc(100% - 0.2rem);
+    }
+    ul {
+      overflow-x: scroll;
+      width: calc(100% + 18px);
+      gap: 4rem;
+      padding-right: 3rem;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      li{
+        margin-bottom: 22px;
+          a{
+          width: max-content;
+        }
+      }
+      li.is-current {
+        a{
+          &:after{
+            content: "";
+            position: absolute;
+            z-index: 9;
+            bottom: 0;
+            left: 0 ;
+            min-width: 100%;
+            height: 0.2rem;
+            top: calc(100% + 2rem);
+            background-color: stencilColor('c-primary-blue-light');
+            transition: transform 0.3s;
+          }
+        }
+      }
+      li:last-child{
+        a{
+          width: max-content;
+          &:before{
+            content: none;
+          }
+        }
+      }
+    }
+  }
+  .tab{
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6rem;
+    @include breakpoint-down(mobile) {
+      gap: 4rem;
+    }
+    img{
+      max-width: 68rem;
+      @include breakpoint-down(small-desktop) {
+        max-width: 52rem;
+      }
+      @include breakpoint-down(tablet) {
+        max-width: 100%;
+      }
+    }
+    .text-container{
+      max-width: 56.8rem;
+      padding: 8rem 13rem 8rem 0;
+      @include breakpoint-down(small-desktop) {
+        max-width: 42rem;
+        padding: 2rem 4rem 2rem 0;
+      }
+      @include breakpoint-down(tablet) {
+        max-width: 100%;
+        padding: 0;
+      }
+      .title{
+        color: stencilColor("c-primary-blue-light");
+        font-family: stencilFontFamily(gothic), sans-serif;
+        font-size: 2.4rem;
+        font-style: normal;
+        font-weight: 800;
+        line-height: 120%;
+        text-transform: uppercase;
+        margin-bottom: 3.2rem;
+      }
+      img{
+        max-width: 64px;
+        margin-bottom: 3.2rem;
+      }
+      .description{
+        color: stencilColor("c-base");
+        font-size: 1.5rem;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%;
+      }
+    }
+  }
+}

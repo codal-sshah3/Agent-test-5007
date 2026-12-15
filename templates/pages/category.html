@@ -1,0 +1,136 @@
+---
+products:
+    new:
+        limit: {{theme_settings.homepage_new_products_count}}
+category:
+    products:
+        limit: {{theme_settings.categorypage_products_per_page}}
+---
+{{inject "categoryProductsPerPage" theme_settings.categorypage_products_per_page}}
+{{!-- Typesense POC: which category this is, its subcategories, and the menu tree (to find all subcategories below it) --}}
+{{inject "categoryId" category.id}}
+{{inject "categoryName" category.name}}
+{{inject "categorySubcategories" category.subcategories}}
+{{inject "categoryTree" categories}}
+{{#partial "head"}}
+    {{#if pagination.category.previous}}
+        <link rel="prev" href="{{pagination.category.previous}}">
+    {{/if}}
+    {{#if pagination.category.next}}
+        <link rel="next" href="{{pagination.category.next}}">
+    {{/if}}
+    {{> components/typesense/head-script}}
+{{/partial}}
+
+{{#partial "page"}}
+
+{{{region name="full_width_region_01"}}}
+<div class="shell">
+    {{{region name="contained_region_01"}}}
+</div>
+{{{region name="full_width_region_02"}}}
+<div class="shell">
+    {{{region name="contained_region_02"}}}
+</div>
+
+<div class="shell">
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    
+    {{#if category.image}}
+        {{> components/common/responsive-img
+            image=category.image
+            fallback_size=theme_settings.zoom_size
+            lazyload=theme_settings.lazyload_mode
+            class="category-header-image"
+        }}
+    {{/if}}
+
+    {{#unless theme_settings.hide_category_page_heading }}
+        <div class="page-header page-header--pcp">
+            <div class="page-header_content">
+                <h1 class="page-heading">{{category.name}}</h1>
+                <p>{{{category.description}}}</p>
+                <div class="page-header__widget">
+                    {{{region name="category_below_header"}}}
+                </div>
+            </div>
+        </div>
+    {{/unless}}
+
+    <hr>
+        
+    {{> components/typesense/category-shell}}
+
+    {{!-- BigCommerce's own listing. Stays in the page source for search engines, but is hidden
+          and taken out of the page while Typesense runs; only shown again if Typesense fails. --}}
+    <div data-bc-listing>
+    <div id="main-plp-view" class="page">
+        {{#if category.faceted_search_enabled}}
+            <aside class="page-sidebar" id="faceted-search-container">
+                {{> components/category/sidebar}}
+            </aside>
+        {{else if category.subcategories}}
+            <aside class="page-sidebar" id="faceted-search-container">
+                {{> components/category/sidebar}}
+            </aside>
+        {{else if theme_settings.shop_by_price_visibility}}
+            <aside class="page-sidebar" id="faceted-search-container">
+                {{> components/category/sidebar}}
+            </aside>
+        {{/if}}
+    
+        <main class="page-content" id="product-listing-container">
+            {{> components/category/product-listing}}
+        </main>
+    </div>
+    </div>
+
+    <div class="page-region">
+        {{{region name="category_below_content"}}}
+    </div>
+</div>
+{{{region name="full_width_region_03"}}}
+<div class="shell">
+  {{{region name="contained_region_03"}}}
+</div>
+{{{region name="full_width_region_04"}}}
+<div class="shell">
+  {{{region name="contained_region_04"}}}
+</div>
+</div>
+
+{{/partial}}
+{{> layout/base}}
+
+<script>
+    // Remove header description and region within page-header if they are empty
+    const pageHeaderPara = document.querySelector(".page-header p");
+    const pageHeaderWidget = document.querySelector(".page-header .page-header__widget");
+
+    document.addEventListener("DOMContentLoaded", function() {
+        if(pageHeaderPara.length > 1) {
+            for(const element of pageHeaderPara) {
+                if(element.innerHTML === "") {
+                    element.style.display = "none";
+                }
+            }
+        } else {
+            if(pageHeaderPara.innerHTML === "") {
+                pageHeaderPara.style.display = "none";
+            }
+        }
+
+        if(pageHeaderWidget.length > 1) {
+            for(const element of pageHeaderWidget) {
+                console.log(element)
+                if(element.children[0].innerHTML === "") {
+                    element.style.display = "none";
+                }
+            }
+        } else {
+            if(pageHeaderWidget.children[0].innerHTML === "") {
+                pageHeaderWidget.style.display = "none";
+            }
+        }
+    })
+</script>

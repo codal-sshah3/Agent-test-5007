@@ -1,0 +1,3 @@
+{
+  "components/typesense/skeleton-facets": "{{!-- Typesense POC: grey placeholder filters, shown until the real ones arrive --}}\n<div class=\"ts-skeleton ts-skeleton--facets\" aria-hidden=\"true\">\n    <span class=\"ts-skeleton-line ts-skeleton-line--heading\"></span>\n    <span class=\"ts-skeleton-line\"></span>\n    <span class=\"ts-skeleton-line\"></span>\n    <span class=\"ts-skeleton-line\"></span>\n</div>\n"
+}

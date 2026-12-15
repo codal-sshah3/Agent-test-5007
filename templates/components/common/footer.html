@@ -1,0 +1,49 @@
+{{#if banners.bottom}}
+<div class="banners" data-banner-location="bottom">
+    {{#each (limit banners.bottom_metadata 1)}}
+        <div class="banner" data-event-type="promotion" data-entity-id="{{this.id}}" data-name="{{this.banner-name}}" data-position="{{this.location}}" data-name="{{this.banner-name}}">
+            <div data-event-type="promotion-click">
+                {{{this.content}}}
+            </div>
+        </div>
+    {{/each}}
+</div>
+{{/if}}
+
+<footer class="footer">
+<div class="shell">
+    <figure class="footer__decoration"><img src="{{cdn 'webdav:footer.svg'}}" alt=""></figure>
+    <div class="footer__inner">
+        <div class="footer__content">
+            <a href="{{urls.home}}" class="footer__logo"> 
+    
+                        <img src="{{cdn 'webdav:footer-logo.png'}}"
+                             alt="{{settings.store_logo.title}}"
+                             title="{{settings.store_logo.title}}"
+                             width="115" 
+                             height="62">
+                             </a>
+            {{> components/common/social-links}}
+            <address class="footer__address">
+                1100 W Irving Park Rd, <br> Schaumburg, IL 60193 U.S.A.
+            </address>
+            {{#if settings.phone_number}}
+            <a href="tel:{{settings.phone_number}}" class="phone footer__phone">{{settings.phone_number}}</a>
+            {{else}}
+            <a href="tel:1 (847) 534 6000" class="footer__phone phone">1 (847) 534 6000</a>
+        {{/if}}
+            <div class="copyright">&copy; 2025 {{settings.store_name}} All rights reserved.</div>
+        </div>
+        <div class="footer__aside">
+            <div class="accordion footer__accordion">
+        {{{region name="footer_column_1--global"}}}
+        {{{region name="footer_column_2--global"}}}
+        {{{region name="footer_column_3--global"}}}
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+</footer>

@@ -1,0 +1,152 @@
+// =============================================================================
+// BODY (CSS)
+//
+// 1. Header is fixed on small screens, use the content body to create the whitespace
+//    between it and the header on all situations. If you change the spacing here,
+//    please update .heroCarousel too.
+//
+// =============================================================================
+
+$breakpoints: (
+	mobile-small: 374px,
+	mobile-medium: 565px,
+	mobile: 767px,
+	tablet: 1023px,
+	small-desktop: 1199px,
+);
+
+@function breakpoint-max($name, $breakpoints: $breakpoints) {
+	$max: map-get($breakpoints, $name);
+	@return if($max != 0, $max, null);
+}
+
+@mixin breakpoint-down($name, $breakpoints: $breakpoints) {
+	$max: breakpoint-max($name, $breakpoints);
+
+	@media (max-width: $max) {
+		@content;
+	}
+}
+
+.body {
+    margin-bottom: 60px;
+
+    @include breakpoint("medium") {
+        margin-top: spacing("single") + spacing("base"); // 1
+    }
+}
+
+@mixin breakpoint-down($name, $breakpoints: $breakpoints) {
+	$max: breakpoint-max($name, $breakpoints);
+
+	@media (max-width: $max) {
+		@content;
+	}
+}
+
+.body {
+    margin-bottom: 60px;
+
+    @include breakpoint("medium") {
+        margin-top: spacing("single") + spacing("base");
+        margin-bottom: 90px;
+    }
+}
+
+.page {
+    @include grid-row(
+        $behavior: nest
+    );
+}
+
+.page-content,
+.page-content--full {
+    @include grid-column(12);
+}
+
+.page-header {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-bottom: 20px;
+    .page-header_content {
+        grid-column-start: 1;
+        grid-column-end: 7;
+        @include breakpoint-down(tablet) {
+            grid-column-end: 12;
+        }
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    p {
+        color: stencilColor("c-neutral-grey");
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 150%; 
+        margin-bottom: 0px;
+    }
+
+    &--pcp,
+    &--plp {
+        // border: 1px solid red;
+    }
+    &--pdp {
+
+    }
+}
+
+.page-heading {
+    color: stencilColor("c-primary-blue-light");
+    font-weight: 800;
+    text-transform: uppercase;
+    font-family: stencilFontFamily('gothic');
+    text-align: left;
+    margin-bottom: 0;
+    font-size: 48px;
+    line-height: 52.8px;
+}
+
+.page-region {
+    @include grid-column(12);
+    float: right;
+    width: 100%;
+
+    @include breakpoint("medium") {
+        width: 75%;
+    }
+}
+
+.page-content--centered {
+    @include breakpoint("medium") {
+        @include grid-column(
+            $columns: 8,
+            $center: true
+        );
+    }
+}
+
+.page-content--textCenter {
+    text-align: center;
+}
+
+.page-sidebar {
+    @include grid-column(12);
+    position: relative;
+
+    @include breakpoint("medium") {
+        @include grid-column(3);
+
+        + .page-content {
+            @include grid-column(9);
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .page-header {
+        &--pcp {
+            padding-bottom: 20px;
+        }
+    }
+}

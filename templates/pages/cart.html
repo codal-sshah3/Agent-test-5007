@@ -1,0 +1,155 @@
+---
+cart: true
+---
+{{inject 'cancelButtonText' (lang 'common.cancel')}}
+{{#partial "page"}}
+{{inject 'invalidEntryMessage' (lang 'cart.invalid_entry_message')}}
+<main class="page">
+    <div class="page-content cart" data-cart>
+
+        {{{region name="full_width_region_01"}}}
+        <div class="shell">
+        {{{region name="contained_region_01"}}}
+        </div>
+        {{{region name="full_width_region_02"}}}
+        <div class="shell">
+        {{{region name="contained_region_02"}}}
+        </div>
+        
+        <div class="shell">
+            {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+            {{#if cart.items.length '==' 0}}
+                {{> components/cart/page-title}}
+            {{/if}}
+    
+            <div data-cart-status>
+                {{> components/cart/status-messages}}
+            </div>
+    
+            {{#if cart.items.length}}
+                <div class="loadingOverlay"></div>
+    
+                <div class="cart__products">
+                    <div data-cart-content>
+                        {{> components/cart/content}}
+                    </div>
+        
+                    <div class="cart__summary">
+                        <div class="cart__order-summary">
+                            <div data-cart-totals >
+                                {{> components/cart/totals}}
+                            </div>
+                        
+                            {{#or customer (unless settings.hide_price_from_guests)}}
+                                {{#if cart.show_primary_checkout_button}}
+                                    <div class="cart-actions">
+                                        <a
+                                            class="button button-primary icon--right"
+                                            href="{{urls.checkout.single_address}}"
+                                            title="{{lang 'cart.checkout.title'}}"
+                                            data-primary-checkout-now-action
+                                        >
+                                            {{lang 'cart.checkout.button'}}
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+                                        </a>
+                                        {{#if cart.show_multiple_address_shipping}}
+                                            <a class="checkoutMultiple" href="{{urls.checkout.multiple_address}}">
+                                                {{lang 'cart.preview.checkout_multiple'}}
+                                            </a>
+                                        {{/if}}
+                                    {{> components/cart/continue-shopping-button}}
+                                    </div>
+                                {{else}}
+                                    <div class="cart-actions">
+                                        <a class="button" href="/" title="{{lang 'cart.continue_shopping'}}">{{lang 'cart.continue_shopping'}}</a>
+                                    </div>
+                                {{/if}}
+                
+                                {{#if cart.additional_checkout_buttons}}
+                                    <div data-cart-additional-checkout-buttons class="cart-additionalCheckoutButtons cart-content-padding-right">
+                                        {{> components/cart/additional-checkout-buttons}}
+                                    </div>
+                                {{/if}}
+                            {{else}}
+                                <div class="cart-actions">
+                                    <a class="button" href="{{urls.auth.login}}" title="{{lang 'cart.login_to_checkout'}}">{{lang 'cart.login_to_checkout'}}</a>
+                                </div>
+                            {{/or}}
+                        </div>
+
+                        <div class="cart__shipping-info">
+                            <div class="cart__shipping-info-header">
+                                <span class="cart__shipping-info-icon">
+                                    <svg>
+                                        <use href="#icon-info"></use>
+                                    </svg>
+                                </span>
+                                <p class="cart__shipping-info-title">{{lang 'cart.shipping_info'}}</p>
+                            </div>
+
+                            <div class="cart__shipping-info-body">
+                                <p>
+                                    {{{lang 'cart.shipping_info_before'}}}
+                                </p>
+
+                                <hr class="cart__shipping-info-divider" />
+
+                                <p>
+                                    {{{lang 'cart.shipping_info_after'}}}
+                                </p>
+
+                                <hr class="cart__shipping-info-divider" />
+
+                                <p>
+                                    {{lang 'cart.shipping_info_standard'}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+            {{else}}
+                {{#if customer}}
+                    <div class="cart--no-items">
+                        <p>{{lang 'cart.is_empty'}}</p>
+                        <div class="button-container">
+                            <a href="/" class="button button-primary icon--right" data-reveal-close>
+                                {{lang 'cart.added_to_cart.continue_shopping'}}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                    {{else}}
+                    <div class="cart--products">
+
+                    </div>
+                    <div class="cart--no-items">
+                        <p>{{lang 'cart.no_user_logged_in.login_info'}}</p>
+                        <div class="button-container">
+                            <a href="/#/login" class="button button-primary icon--right" data-reveal-close>
+                                {{lang 'common.login'}}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+                            </a>
+                            <a href="/#/login" class="button button-tertiary" data-reveal-close>
+                                {{lang 'login.new_customer.create_account'}}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                {{/if}}
+            {{/if}}
+            
+        </div>
+
+    </div>
+    {{{region name="full_width_region_03"}}}
+    <div class="shell">
+    {{{region name="contained_region_03"}}}
+    </div>
+    {{{region name="full_width_region_04"}}}
+    <div class="shell">
+    {{{region name="contained_region_04"}}}
+    </div>
+{{/partial}}
+{{> layout/base}}

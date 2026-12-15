@@ -1,0 +1,3 @@
+{
+  "components/custom/modal-overlay": "<div class=\"overlay-modal\">\n    <div class=\"shell\">\n        <div class=\"overlay-modal__inner\">\n            <div class=\"overlay-modal__bar\">\n                <button class=\"js-overlay-modal-close overlay-modal__close-btn\" role=\"button\" tabindex=\"0\">\n                    <svg><use xlink:href=\"#icon-modal-close\" /></svg>\n                </button>\n            </div>\n\n            <div class=\"overlay-modal__grid\"></div>\n        </div>\n    </div>\n</div>"
+}

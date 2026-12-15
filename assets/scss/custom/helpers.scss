@@ -1,0 +1,40 @@
+[hidden],
+.hidden {
+	display: none !important;
+}
+[disabled],
+.disabled {
+	cursor: default;
+}
+.visible-xs-block{ 
+	display: none;
+}
+@include breakpoint-down(mobile) {
+	.hidden-xs {
+		display: none !important;
+	}
+	.visible-xs-block {
+		display: block !important;
+	}
+}
+
+@include breakpoint-between(mobile, tablet) {
+	.hidden-sm {
+		display: none !important;
+	}
+	.visible-sm-block {
+		display: block !important;
+	}
+}
+
+@include breakpoint-between(tablet, small-desktop) {
+	.hidden-md {
+		display: none !important;
+	}
+}
+
+@include breakpoint-up(small-desktop) {
+	.hidden-lg {
+		display: none !important;
+	}
+}

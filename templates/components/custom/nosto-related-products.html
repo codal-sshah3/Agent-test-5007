@@ -1,0 +1,113 @@
+<section class="section-products-slider">
+   <div class="shell">
+      <div class="section__bar">
+         <div class="section__bar-content">
+            <h6 class="section__label">{{lang 'nosto_product_carousel.eyebrow'}}</h6>
+            <h2>{{lang 'nosto_product_carousel.heading'}}<strong>{{lang 'nosto_product_carousel.heading_bold'}}</strong></h2>
+         </div>
+
+         <div class="section__bar-aside">
+            <a href="/shop-all-categories" class="hidden-sm hidden-xs button button-primary--alt icon--right">
+               {{lang 'nosto_product_carousel.cta_button'}}
+             <svg><use xlink:href="#icon-right-arrow"></use></svg>
+           </a>
+         </div>
+      </div>
+
+      <div class="section__content">
+         <div class="slider-products-def slider section__slider">
+            <div class="slider__clip">
+               <div class="slider__slides">
+                  {{#for 1 7}}
+                  <div class="slider__slide">
+                     <div class="product">
+                        <div class="product__content">
+                           <figure class="product__image">
+                              <img src="https://cdn11.bigcommerce.com/s-prgttqb2zi/images/stencil/565x752/products/181/378/IMG__83466.1724171626.jpg?c=1" alt="" width="331" height="331">
+                           </figure>
+
+                           <div class="product__entry">
+                              <h3>All-Bond Universal <sup>&reg;</sup></h3>
+
+                              <p>BISCO’s All-Bond Universal allows you to standardize clinical protocols for effective delivery of adhesion with a single-bottle.</p>
+                           </div>
+                        </div>
+
+                        <div class="product__bar">
+                           <span>3 options</span><span>/</span><div class="price">From $114.99</div>
+                       </div>
+                     </div>
+                  </div>
+                  {{/for}}
+               </div>
+               <div class="slider__slides" id="sliderSlides"></div>
+
+               <div class="slider__actions">
+                  <button type="button" class="slider__prev">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" fill="none">
+                     <path d="M4.94619 6.49994L0.346191 1.89994L1.39994 0.846191L7.05369 6.49994L1.39994 12.1537L0.346191 11.0999L4.94619 6.49994Z" fill="currentColor"/>
+                     </svg>
+                  </button>
+
+                  <button type="button" class="slider__next">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="8" height="13" viewBox="0 0 8 13" fill="none">
+                     <path d="M4.94619 6.49994L0.346191 1.89994L1.39994 0.846191L7.05369 6.49994L1.39994 12.1537L0.346191 11.0999L4.94619 6.49994Z" fill="currentColor"/>
+                     </svg>
+                  </button>
+
+                  <div class="slider__progress">
+                     <div class="slider__progress-inner"></div>
+                  </div>
+               </div>
+              
+            </div>
+
+         </div>
+        <a href="/shop-all-categories" class="button button-primary--alt icon--right hidden-md hidden-lg" style="width:100%;">
+         Shop all products
+       <svg><use xlink:href="#icon-right-arrow"></use></svg>
+     </a>
+      </div>
+   </div>
+</section> 
+
+
+<script>
+
+const sliderSlides = document.querySelectorAll('.slider-products-def .slider__slides .slider__slide');
+function nostofyRelatedProducts(data) {
+   data.forEach((product, index) => {
+      if (sliderSlides[index]) {  
+         const slide = sliderSlides[index];
+         slide.innerHTML = `
+            <a href="/${product.Handle}/">
+               <div class="product">
+                  ${product.badge === 'New' || product.badge === 'Best Seller' ? `
+                     <div class="product_badge ${product.badge === 'New' ? 'bold-style' : ''}">
+                        <svg width="8" height="11" viewBox="0 0 8 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                           <path d="M8 7.79263V3.20757L4 0.915039L0 3.20757V7.79263L4 10.0852L8 7.79263Z" fill="${product.badge === 'New' ? '#FFFFFF' : '#C60C46'}" />
+                        </svg>
+                        ${product.badge}   
+                     </div>` : ''}
+                  <div class="product__content">
+                     <figure class="product__image">
+                        <img src="${product.image}" alt="${product.name}" width="331" height="331">
+                     </figure>
+                     <div class="product__entry">
+                        <h3>${product.name} <sup>&reg;</sup></h3>
+                        <p>${product.description}</p>
+                     </div>
+                  </div>
+                  <div class="product__bar">
+                     ${product.options && product.options > 1 ? `<span>${product.options} options</span><span>/</span>` : ""}
+                     <div class="price">From $${product.price}</div>
+                  </div>
+               </div>
+            </a>
+         `;
+      }
+   });
+}
+</script>
+
+

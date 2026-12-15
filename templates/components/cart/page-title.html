@@ -1,0 +1,15 @@
+<h1 class="page-heading cart-header" data-cart-page-title>
+    {{#if customer}}
+        {{#if cart.items.length '==' 0}}
+            {{lang 'cart.label_no_items'}}
+        {{else}}
+            {{lang 'cart.label' quantity=cart.quantity}}
+        {{/if}}
+    {{else}}
+        {{#if cart.items.length '==' 0}}
+            {{lang 'cart.no_user_logged_in.label'}}
+        {{else}}
+        {{lang 'cart.label' quantity=cart.quantity}}
+        {{/if}}
+    {{/if}}
+</h1>

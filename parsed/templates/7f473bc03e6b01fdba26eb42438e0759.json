@@ -1,0 +1,3 @@
+{
+  "components/cart/page-title": "<h1 class=\"page-heading cart-header\" data-cart-page-title>\n    {{#if customer}}\n        {{#if cart.items.length '==' 0}}\n            {{lang 'cart.label_no_items'}}\n        {{else}}\n            {{lang 'cart.label' quantity=cart.quantity}}\n        {{/if}}\n    {{else}}\n        {{#if cart.items.length '==' 0}}\n            {{lang 'cart.no_user_logged_in.label'}}\n        {{else}}\n        {{lang 'cart.label' quantity=cart.quantity}}\n        {{/if}}\n    {{/if}}\n</h1>\n"
+}

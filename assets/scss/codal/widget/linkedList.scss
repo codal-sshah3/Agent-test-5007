@@ -1,0 +1,54 @@
+.linkedList {
+	width: 100%;
+	padding: 24px;
+	background-color: stencilColor('color-white');
+
+	&-title {
+		margin: 0 0 20px 0;
+		padding-bottom: 20px;
+		color: #0079c1;
+		font-family: stencilFontFamily('headings-font');
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 800;
+		border-bottom: 1px solid #e6ecef;
+
+		@include breakpoint('medium') {
+			font-size: 20px;
+		}
+	}
+	&-list {
+		margin: 0;
+		list-style: none;
+		width: 100%;
+	}
+	&-item {
+		margin: 0;
+		padding: 12px 0;
+	}
+	&-action {
+		display: flex;
+		align-items: center;
+		text-decoration: none;
+		color: #231f20;
+		font-family: 'Open Sans';
+		font-size: 15px;
+		font-style: normal;
+		font-weight: 400;
+
+		p {
+			flex-grow: 1;
+			margin: 0;
+			color: #231f20;
+			font-family: stencilFontFamily('body-font');
+			font-size: 15px;
+			font-style: normal;
+			font-weight: 400;
+		}
+		svg {
+			height: 24px;
+			width: 24px;
+			margin: 0 0 0 12px;
+		}
+	}
+}

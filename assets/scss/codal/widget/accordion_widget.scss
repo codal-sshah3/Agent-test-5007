@@ -1,0 +1,99 @@
+div.accordionWidget {
+	border-radius: initial;
+	border: initial;
+	margin: 0;
+
+	.accordionWidgetTitle {
+		color: stencilColor('c-primary-blue');
+		font-size: remCalc(18px);
+		font-weight: 600;
+		font-family: stencilFontFamily('gothic');
+		margin: 0 0 22px 0;
+
+        @include breakpoint('medium') {
+            font-size: remCalc(22px);
+        }
+	}
+
+	div.accordionWidgetBlock {
+		background-color: stencilColor('c-white');
+		border: 1px solid stencilColor('c-tint-dark-blue');
+		border-radius: 2px;
+		padding: 16px;
+		margin-bottom: 16px;
+		transition: all 0.3s ease-in-out;
+
+		&:last-child{
+			margin-bottom: 22px;
+		}
+
+		button.accordionWidgetToggle {
+			color: stencilColor('c-primary-blue');
+			padding: 0;
+			font-size: remCalc(16px);
+			padding-left: 28px;
+			position: relative;
+			display: block;
+			width: 100%;
+			text-align: left;
+			display: block;
+			width: 100%;
+			text-align: left;
+			font-weight: 600;
+			font-family: stencilFontFamily('body-font');
+
+            @include breakpoint('medium') {
+                font-size: remCalc(18px);
+            }
+
+			&::before {
+				content: '';
+				height: 16px;
+				width: 16px;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cg id='Arrow'%3E%3Cpath id='Arrow_2' d='M13.131 6.46424L7.96773 11.5628L2.83674 6.43177' stroke='%23003d5e' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+				background-size: contain;
+				background-repeat: no-repeat;
+				background-position: center;
+				position: absolute;
+				top: 50%;
+				left: 0;
+				transform: translate(0, -50%);
+				transition: all 0.3s ease-in-out;
+			}
+		}
+
+		div.accordionWidgetContent {
+			display: none;
+			margin-top: 16px;
+			padding-left: 28px;
+			color: stencilColor('c-primary-blue');
+			font-size: remCalc(16px);
+		}
+
+		&.is-open {
+			background-color: stencilColor('c-tint-dark-blue');
+
+			button.accordionWidgetToggle {
+				&::before {
+					transform: translate(0, -50%) rotate(180deg);
+				}
+			}
+
+			div.accordionWidgetContent {
+				display: block;
+				animation: faq-fade-in 0.3s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+
+				@keyframes faq-fade-in {
+					0% {
+						transform: translateY(-24px);
+						opacity: 0;
+					}
+					100% {
+						transform: translateY(0);
+						opacity: 1;
+					}
+				}
+			}
+		}
+	}
+}

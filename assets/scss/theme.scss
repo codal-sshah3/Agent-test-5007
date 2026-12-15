@@ -1,0 +1,164 @@
+// =============================================================================
+// STENCIL
+// =============================================================================
+
+
+// Tools
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's toolkit for use.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/tools/toolkit"; // 1
+@import "tools/tools";
+
+// Settings
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil global settings get imported first.
+// 2. Import all Citadel and Foundation settings.
+// 3. Common aria helpers.
+// 4. Import Stencil's component settings overrides.
+// 5. Import tools which set/reset Citadel's global settings, to be consumed by
+//    the rest of Stencil.
+// 6. Import Citadel's version of foundation.
+//      - This enables the ability to "null" variables in the Stencil settings.
+//
+// -----------------------------------------------------------------------------
+
+@import "settings/global/global"; // 1
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/global/global"; // 2
+
+@import "settings/global/tools"; // 5
+
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/normalize/normalize"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/foundation/foundation"; // 2
+@import "../../node_modules/@bigcommerce/citadel/dist/settings/bigcommerce/bigcommerce"; // 2
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/foundation/foundation"; // 6
+
+@import "settings/normalize/normalize"; // 4
+@import "settings/vendor/vendor"; // 4
+@import "settings/foundation/foundation"; // 4
+@import "settings/citadel/citadel"; // 4
+@import "settings/stencil/stencil"; // 4
+@import "settings/layouts/layouts"; // 4
+
+
+// Utilities
+// -----------------------------------------------------------------------------
+
+@import "utilities/utilities";
+@import "../../node_modules/@bigcommerce/citadel/dist/utilities/utilities";
+
+
+// Components
+// -----------------------------------------------------------------------------
+//
+// 1. Import Citadel's normalize dependency.
+// 2. Import Citadel's components.
+// 2. Import Stencil's component additions and custom components.
+//
+// -----------------------------------------------------------------------------
+
+@import "../../node_modules/@bigcommerce/citadel/dist/vendor/normalize/normalize"; // 1
+@import "../../node_modules/@bigcommerce/citadel/dist/components/components"; // 2
+@import "common/index"; // 3
+@import "components/components"; // 6
+
+
+// Layouts
+// -----------------------------------------------------------------------------
+//
+// 1. Stencil design layout files (example: Header or Footer).
+//
+// -----------------------------------------------------------------------------
+$base_store: "/s-4xfcjqmnan/";
+
+@import "layouts/layouts"; // 1
+@import "custom/base";
+@import "custom/helpers";
+@import "custom/header";
+@import "custom/modal";
+@import "custom/pdp/modal";
+@import "custom/nav";
+@import "custom/nav-util";
+@import "custom/list-items";
+@import "custom/slider";
+@import "custom/product";
+@import "custom/footer";
+@import "custom/articles";
+@import "custom/article-card";
+@import "custom/buttons";
+@import "custom/breadcrumbs";
+@import "custom/footer";
+@import "custom/pdp/product-view";
+@import "custom/tabs";
+@import "custom/accordion";
+@import "custom/pdp/description-accordion";
+
+@import "codal/widget/navigation_promo_widget";
+@import "codal/widget/cta_list_widget.scss";
+@import "codal/widget/split_tabs_widget.scss";
+@import "codal/widget/event_list_widget.scss";
+@import "codal/widget/media_list_widget.scss";
+@import "codal/widget/split_content_widget.scss";
+@import "codal/widget/education_wall_widget";
+@import 'codal/widget/video-wall-widget';
+@import "codal/widget/hexagon_list_widget.scss";
+@import "codal/widget/cta_list_widget.scss";
+@import "codal/widget/quotes_widget.scss";
+@import "codal/widget/split_tabs_image_widget.scss";
+@import "codal/widget/horizontal_listing_widget.scss";
+@import "codal/widget/sales_reps_widget.scss";
+@import "codal/widget/hero-widget.scss";
+@import "codal/ask-the-experts.scss";
+@import "codal/experts-category.scss";
+@import "codal/widget/linkedList.scss";
+@import "codal/widget/blogListingCTA.scss";
+@import "codal/widget/hex_banner_widget.scss";
+@import "./custom/section-cats.scss";
+@import "codal/widget/leadership_widget.scss";
+@import "./codal/documents.scss";
+@import "custom/blog/blog-view";
+@import "custom/pdp/nosto-perfect-pairs.scss";
+@import "custom/pdp/nosto-related-products-carousel.scss";
+@import "custom/nosto-autocomplete.scss";
+@import "./codal/widget/accordion_widget.scss";
+@import "custom/cart";
+@import "custom/form-fields";
+@import "codal/widget/blog-takeaways";
+@import "codal/global.scss";
+@import "custom/plp/nosto.scss";
+@import "custom/plp/category.scss";
+@import "custom/search.scss";
+@import "custom/quick-search-typesense.scss";
+@import "custom/typesense-listing.scss";
+@import "codal/widget/procedure_steps.scss";
+@import "codal/widget/notification_banner.scss";
+
+
+.body {
+    margin-top: 0;
+}
+.counter {
+	width: 1.9rem;
+	height: 2.3rem;
+	color: stencilColor("c-white");
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-image: url('#{$base_store}content/hexagon-blue.svg');
+	background-size: contain;
+	background-repeat: no-repeat;
+	font-size: 1.2rem;
+	padding-top: 0.1rem;
+	font-weight: 400;
+}
+.nav__counter {
+	position: absolute;
+	bottom: -0.6rem;
+	right: -0.8rem;
+}

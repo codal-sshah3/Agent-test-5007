@@ -1,0 +1,363 @@
+.nav {
+	> ul {
+		list-style-type: none;
+		display: flex;
+		gap: 3.4rem;
+		margin: 0;
+		font-size: 1.5rem;
+		font-weight: 600;
+		color: stencilColor(c-black);
+
+		@include breakpoint-down(small-desktop) {
+			gap: 1.5rem;
+		}
+
+		@include breakpoint-down(tablet) {
+			display: block;
+			margin: 0 -1.9rem;
+		}
+
+	}
+
+	> ul > li > a {
+		position: relative;
+		display: inline-flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		text-decoration: none;
+		text-transform: uppercase;
+		
+		@include breakpoint-down(tablet) {
+			font-size: 1.5rem;
+			text-transform: uppercase;
+			font-weight: 600;
+			display: block;
+			padding: 2rem 5rem 2rem 1.9rem;
+			border-top: 0.1rem solid #e6ecef;
+		}
+
+		@media screen and (min-width: 1024px) and (max-width: 1120px) {
+			font-size: 13px;
+		}
+
+		&:before {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			left: 0;
+			top: calc(100% + 2.6rem);
+			width: 100%;
+			height: 0.2rem;
+			z-index: 10;
+			background-color: stencilColor(c-primary-blue-light);
+			transform: scale(0);
+
+			@include breakpoint-down(tablet) {
+				display: none;
+			}
+		}
+	}
+
+	> ul > li:nth-last-child(1) > a {
+		@include breakpoint-down(tablet) {
+			border-bottom: 0.1rem solid #e6ecef;
+		}
+	}
+
+	> ul > li > a img {
+		display: inline-block;
+		margin-top: -0.1rem;
+		opacity: 0;
+
+		@include breakpoint-down(tablet) {
+			margin-top: -2.2rem;
+		}
+	}
+
+	> ul > li > a:hover:before {
+		@media (hover: hover) {
+			transform: scale(1);
+		}
+	}
+
+	> ul > li.is-current > a img {
+		opacity: 1;
+	}
+
+	> ul > li.is-current-page > a:before {
+		transform: scale(1);
+	}
+
+	> ul > li.is-current > a {
+		@include breakpoint-down(tablet) {
+			font-size: 1.6rem;
+			font-weight: 700;
+			font-family: stencilFontFamily(gothic);
+		}
+	}
+
+	.has-dropdown .dropdown__actions {
+		@include breakpoint-up(tablet) {
+			width: 120%;
+			transform: translateX(-10%);
+			border-top: 0.1rem solid #e6f2f9;
+		}
+	}
+	.has-dropdown > a {
+		&:after {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			left: -4rem;
+			right: -4rem;
+			top: 0;
+			height: 6rem;
+			z-index: 10;
+
+			@include breakpoint-down(tablet) {
+				content: '';
+				position: absolute;
+				top: 2.5rem;
+				right: 3rem;
+				left: unset;
+				width: 0.7rem;
+				height: 1.1rem;
+				background-image: url('#{$base_store}content/chevron-right-blue.svg');
+				background-repeat: no-repeat;
+				background-size: contain;
+			}
+		}
+		
+	}
+	.has-dropdown{
+		&:last-of-type{
+			.dropdown__cols{
+				border-bottom: unset;
+			}
+		}
+	}
+	> ul > li:has(.dropdown:hover) > a:before {
+		transform: none;
+	}
+
+	> ul > li.dropdown-active > a:before {
+		transform: none;
+	}
+
+	.dropdown {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		background-color: stencilColor(c-white);
+		opacity: 0;
+		pointer-events: none;
+		overflow: hidden;
+		box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.15);
+
+		&:after {
+			display: none;
+		}
+
+		@include breakpoint-down(tablet) {
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 101svh;
+			padding: 9rem 0 5rem;
+			padding-top: 15.8rem;
+			overflow-x: hidden;
+			overflow-y: scroll;
+			box-shadow: none;
+			z-index: 100;
+			display: none;
+		}
+
+		&:hover {
+			@media (hover: hover) {
+				opacity: 1;
+				pointer-events: all;
+			}
+		}
+
+		.dropdown__col.dropdown-is-visible {
+			.dropdown__list {
+				@include breakpoint-down(tablet) {
+					display: block;
+					background-color: stencilColor(c-white);
+					z-index: 3;
+
+					.js-dropdown-back {
+						opacity: 1;
+					}
+				}
+			}
+		}
+
+		.dropdown__list {
+			@include breakpoint-down(tablet) {
+				display: none;
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				padding: 11.8rem 1.8rem 5rem;
+			}
+		}
+
+		.js-dropdown-back {
+			display: none;
+
+			@include breakpoint-down(tablet) {
+				display: flex;
+				position: absolute;
+				top: 2.3rem;
+				left: 1.8rem;
+				background-color: stencilColor(c-white);
+				opacity: 0;
+			}
+		}
+
+		.dropdown__col > h4 {
+			@include breakpoint-down(tablet) {
+				margin-bottom: 0;
+				position: relative;
+				margin-bottom:2rem;
+
+				&.js-dropdown-open {
+					&:after {
+						content: '';
+						position: absolute;
+						top: 0.5rem;
+						right: 1rem;
+						left: unset;
+						width: 0.7rem;
+						height: 1.1rem;
+						background-image: url('#{$base_store}content/chevron-right.svg');						
+						background-repeat: no-repeat;
+						background-size: contain;
+					}
+				}
+			}
+		}
+
+		.slider {
+			@include breakpoint-down(tablet) {
+				margin-top: 3.4rem;
+			}
+		}
+	}
+
+	.dropdown-active > .dropdown {
+		opacity: 1;
+		pointer-events: all;
+		display: block;
+	}
+
+	 .dropdown__cols {
+		display: flex;
+		gap: 2rem;
+		padding-left: 0.1rem;
+		border-bottom: 0.1rem solid #e6f2f9;
+
+		@include breakpoint-down(tablet) {
+			flex-direction: column;
+			padding-left: 0;
+			border-bottom: none;
+			gap: 3rem;
+			margin: 0 -1.9rem;
+		}
+	}
+	.dropdown__col {
+		padding: 11.7rem 0 5.9rem;
+
+		@include breakpoint-down(tablet) {
+			padding: 0 1.9rem;
+		}
+	}
+	.dropdown__col > h4 {
+		font-family: stencilFontFamily(gothic);
+		font-weight: 700;
+		margin-bottom: 3.2rem;
+	}
+	.dropdown__col ~ .dropdown__col {
+		@include breakpoint-down(tablet) {
+			border-top: 0.1rem solid #e6ecef;
+			padding: 2rem 1.9rem 0;
+		}
+	}
+
+	.dropdown__col--offset-left {
+		padding-left: 6.8rem;
+		border-left: 0.1rem solid #e6f2f9;
+
+		@include breakpoint-down(tablet) {
+			padding: 0 1.9rem;
+			border-left: 0;
+		}
+	}
+
+	.dropdown__col--size1 {
+		width: calc(28.1% - 1rem);
+		max-width: calc(28.1% - 1rem);
+
+		@include breakpoint-down(tablet) {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+
+	.dropdown__col--size2 {
+		width: calc(33% - 1rem);
+		max-width: calc(33% - 1rem);
+
+		@include breakpoint-down(tablet) {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+
+	.dropdown__col--size3 {
+		width: calc(38% - 1rem);
+		max-width: calc(38% - 1rem);
+
+		@include breakpoint-down(tablet) {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+
+	.dropdown__col--size4 {
+		width: calc(71.8% - 1rem);
+		//max-width: calc(71.8% - 1rem);
+		max-width: 57%;
+		@include breakpoint-down(tablet) {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+
+	.dropdown__actions {
+		padding: 2.4rem 0 2.6rem;
+		text-align: center;
+		position: relative;
+		overflow: hidden;
+
+		@include breakpoint-down(tablet) {
+			display: none;
+		}
+	}
+
+	.dropdown__actions > a {
+		&:before {
+			content: '';
+			display: inline-block;
+			position: absolute;
+			left: -50vw;
+			top: -5rem;
+			right: -50vw;
+			bottom: -5rem;
+		}
+	}
+}

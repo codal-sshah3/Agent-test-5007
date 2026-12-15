@@ -1,0 +1,112 @@
+<article class="blog">
+    <header class="blog__header">
+        <div>
+            <div class="blog__header-title-container">
+                <h{{#if is_blog_post}}1{{else}}2{{/if}} class="blog__header-title">
+                    <a href="{{post.url}}">{{post.title}}</a>
+                </h{{#if is_blog_post}}1{{else}}2{{/if}}>
+            </div>
+            <div class="blog__header-details">
+                <div>
+                    {{#if post.author}}<span class="blog__header-author">{{post.author}}</span>{{/if}}
+                    <p class="blog__header-date">
+                        {{{loud post.date_published}}}
+                        Published on {{post.date_published}}
+                    </p>
+                </div>
+                <div class="article__links">
+                    {{#contains (pluck post.tags "name") "Blog"}}
+                    <ul class="list-tags">
+                        {{#forEach post.tags}}
+                            {{#contains (split "Restorative|Primers|Adhesion|Zirconia Bonding|Cementation|Composites|Core Build-Up|Pulp Treatment|THERA Calcium Releasing|Fluoride Varnish|Post-Op Sensitiity|Techniques|News" "|") name}}
+                                <li>
+                                    <p class="tag">{{name}}</p>
+                                </li>
+                            {{/contains}}
+                            {{#contains (split "Blog" "|") name}}
+                        <li style="order:9">
+                            <p class="tag tag--dark">Blog</p>
+                        </li>
+                            {{/contains}}
+                            {{#if name '==' "Expert"}}
+                            <li style="order:9">
+                                <p class="tag tag--dark">Ask the Expert</p>
+                            </li>
+                            {{/if}}
+                        {{/forEach}}
+                    </ul>
+                    
+                    {{else}}
+                    <ul class="list-tags">
+                        <li style="order:9">
+                            <a href="#" class="tag tag--dark">Blog</a>
+                        </li>
+                        </ul>
+                    {{/contains}}
+                    {{assignVar 'encodedUrl' (encodeURI  blog.post.url)}}
+                    {{assignVar 'encodedTitle' (encodeURI head.title)}}
+                    <div class="socials socials--alt">
+                        <ul>
+                            <li>
+                                <a href="https://facebook.com/sharer/sharer.php?u={{getVar 'encodedUrl'}}">
+                                    <img src="{{cdn 'webdav:facebook-dark.svg'}}" alt="" width="9" height="16">
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{getVar 'encodedUrl'}}&amp;title={{getVar 'encodedTitle'}}&amp;summary={{getVar 'encodedTitle'}}&amp;source={{getVar 'encodedUrl'}}">
+                                    <img src="{{cdn 'webdav:linkedin-dark.svg'}}" alt="" width="14" height="14">
+                                </a>
+                            </li>
+
+                            {{!--<li>
+                                <a href="#">
+                                    <img src="{{cdn 'webdav:youtube-dark.svg'}}" alt="" width="20" height="14">
+                                </a>
+                            </li>--}}
+
+                            <li class="cl">
+                                <a aria-controls="copy-btn"
+                                aria-expanded="false"
+                                class="share--button"
+                                data-dropdown="copy-btn"
+                                href="#"
+                             >
+                                 <span class="view-link"><img src="{{cdn 'webdav:copy-dark.svg'}}" alt="" width="14" height="17"></span>
+                             </a>
+                             <ul aria-hidden="true" class="dropdown-menu" data-dropdown-content data-position="top" id="copy-btn">
+                                 <li>
+                                    <p>Link Copied!</p>
+                                 </li>
+                             </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    {{region name="blog-top"}}
+    <div class="blog-post-body" {{#contains (pluck post.tags "name") "Watch"}} {{else}} style="margin-top:6rem"{{/contains}}>
+        <div class="blog-post">
+            {{#if post.body}}
+                {{{post.body}}}
+            {{else}}
+                {{{post.summary}}}
+                {{#if post.show_read_more}}
+                    &hellip; <a href="{{url}}" aria-label="{{post.title}} {{lang 'blog.read_more'}}">{{lang 'blog.read_more'}}</a>
+                {{/if}}
+            {{/if}}
+            {{region name="blog-bottom"}}
+            <ul class="list-tags">
+                {{#each post.tags}}
+{{#all (if name "!==" "Blog") (if name "!==" "Experts") (if name "!==" "Read") (if name "!==" "Watch") (if name "!==" "#Blog") (if name "!==" "#Restorative")}}
+                <li>
+                    <a href="{{url}}" class="tag tag--grey">{{name}}</a>
+                </li>
+                {{/all}}
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+</article>

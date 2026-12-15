@@ -1,0 +1,29 @@
+{{!-- Typesense POC: our own category listing.
+      Shown from the first paint (the head script marks the page). typesense-listing-controller.js
+      fills it in. BigCommerce's listing, further down the template, stays in the page source for
+      search engines and is only shown if Typesense fails. --}}
+<div class="page ts-shell" data-ts-shell>
+    <aside class="page-sidebar" id="faceted-search-container">
+        <nav>
+            {{#if category.subcategories}}
+                <div class="sidebarBlock">
+                    <h2 class="sidebarBlock-heading">{{category.name}}</h2>
+                    <ul class="navList">
+                        {{#each category.subcategories}}
+                            <li class="navList-item">
+                                <a class="navList-action" href="{{url}}" title="{{name}}">{{name}}</a>
+                            </li>
+                        {{/each}}
+                    </ul>
+                </div>
+            {{/if}}
+            <div data-ts-facets>
+                {{> components/typesense/skeleton-facets}}
+            </div>
+        </nav>
+    </aside>
+    <main class="page-content" id="product-listing-container">
+        {{> components/typesense/skeleton-listing}}
+    </main>
+    <p class="aria-description--hidden" role="status" aria-live="polite" data-ts-status></p>
+</div>

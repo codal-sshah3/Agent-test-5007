@@ -1,0 +1,10 @@
+<h1 class="page-heading">
+    {{#if forms.search.search_error}}
+        {{lang 'search.errorMessage' }}
+    {{else}}
+        {{{lang 'search.results.search_results'}}}
+    {{/if}}
+</h1>
+<div class="search-results">
+    {{{lang 'search.results.count' count=product_results.pagination.total search_query=(sanitize forms.search.query) }}}
+</div>

@@ -1,0 +1,3 @@
+{
+  "components/common/reorder-btn": "<a\n  type=\"button\"\n  class=\"reorder-btn\"\n  href=\"/#/purchased-products\"\n>\n  <span class=\"reorder-icon\">\n    <svg class=\"icon\">\n      <use href=\"#icon-reorder-bag\"></use>\n    </svg>\n  </span>\n\n  <span class=\"reorder-text\">\n    {{lang 'header.reorder'}}\n  </span>\n</a>"
+}

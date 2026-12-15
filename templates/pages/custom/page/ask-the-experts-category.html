@@ -1,0 +1,30 @@
+
+
+{{#partial "page"}}
+<div class="shell">
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    </div>
+    <main class="page ask-the-experts expertsPage">
+        <section class="categorySection top">
+            <article class="categoryArticle">
+                <h2 class="title" data-tag="{{page.title}}">{{page.title}}</h2>
+                {{#if page.content}}
+                    <div class="description">{{{page.content}}}</div>
+                {{/if}}
+                {{region name="region_widget_header"}}
+            </article>                    
+        </section>
+        <section class="categorySection content">            
+            <article class="categoryArticle">
+                <h3 class="title">{{page.title}} Blog Posts</h3>
+                <ul class="gql-list is-loading">
+                </ul>
+            </article>
+        </section>
+        <section class="categorySection bottom">
+            {{region name="region_widget_footer"}}
+            {{region name="region_widget_footer__contained"}}
+       </div>
+    </main>
+{{/partial}} 
+{{> layout/base}}

@@ -1,0 +1,14 @@
+{{#if social_media}}
+<div class="socials footer__socials">
+    <ul>
+         {{#each social_media}}
+        <li>
+            <a href="{{url}}">
+                <img {{#if display_name '==' "youtube"}}class="circle-height" {{/if}} src="https://store-prgttqb2zi.mybigcommerce.com/content/{{display_name}}.svg" alt="">
+            </a>
+        </li>
+        {{/each}}
+    </ul>
+   
+</div>
+{{/if}}

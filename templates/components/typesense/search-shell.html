@@ -1,0 +1,39 @@
+{{!-- Typesense POC: our own search results page.
+      Shown from the first paint when the head script marks the page (only when there's a
+      search term). typesense-listing-controller.js fills it in. BigCommerce's listing,
+      further down the template, is only used if Typesense fails. --}}
+<div class="ts-shell" data-ts-shell>
+    <section class="nav">
+        <div id="search-results-heading">
+            <h1 class="page-heading">{{{lang 'search.results.search_results'}}}</h1>
+            <div class="search-results" data-ts-heading>Searching for '{{forms.search.query}}'...</div>
+        </div>
+        <nav class="navBar navBar--sub ts-tabs">
+            <ul role="tablist" class="navBar-section">
+                <li role="presentation" class="navBar-item">
+                    <a role="tab" aria-controls="product-listing-container" aria-selected="true" class="navBar-action-color--active" href="{{forms.search.product_url}}" data-ts-tab="product">
+                        <span data-ts-count="product">Products</span>
+                    </a>
+                </li>
+                <li role="presentation" class="navBar-item">
+                    <a role="tab" aria-controls="search-results-content" aria-selected="false" tabindex="-1" class="navBar-action" href="{{forms.search.content_url}}" data-ts-tab="content">
+                        <span data-ts-count="content">News &amp; Information</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </section>
+
+    <section class="page">
+        <aside class="page-sidebar" id="faceted-search-container" data-ts-facets>
+            {{> components/typesense/skeleton-facets}}
+        </aside>
+        <main class="page-content">
+            <div role="tabpanel" id="product-listing-container">
+                {{> components/typesense/skeleton-listing}}
+            </div>
+            <div role="tabpanel" id="search-results-content" class="u-hidden"></div>
+        </main>
+    </section>
+    <p class="aria-description--hidden" role="status" aria-live="polite" data-ts-status></p>
+</div>

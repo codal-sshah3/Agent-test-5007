@@ -1,0 +1,3 @@
+{
+  "components/cart/continue-shopping-button": "<div class=\"cart__continue-button-container\">\n    <a href=\"/shop-all-categories/\" class=\"cart__continue-button\">\n        {{lang 'cart.added_to_cart.continue_shopping'}}\n    </a>\n</div>"
+}

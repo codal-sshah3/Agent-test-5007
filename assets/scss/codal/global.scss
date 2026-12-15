@@ -1,0 +1,36 @@
+
+
+nav{
+	margin-bottom: 0px !important;
+}.product__price,
+.product__price,
+.productView-options,
+#perfect-pairs-section .price,
+#perfect-pairs-section .price-add-to-cart,
+.section-products-slider .price,
+.ns-product-container .product-price,
+.section-products-slider, 
+#perfect-pairs-section,
+.product__price-per-application,
+.card-price-container {
+	display: none !important;
+}
+
+.locationUS {
+	.product__price,
+	#perfect-pairs-section .price-add-to-cart, .card-price-container {
+		display: flex !important;
+	}
+	.productView-options,
+	#perfect-pairs-section .price,
+	.section-products-slider .price,
+	.ns-product-container .product-price,
+	.section-products-slider, #perfect-pairs-section, .product__price-per-application.is-active {
+		display: block !important;
+	}
+}
+
+nav{
+	margin-bottom: 0px !important;
+	height: unset !important;
+}

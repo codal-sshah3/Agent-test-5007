@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html class="no-js" lang="{{ locale_name }}" data-country-code="{{settings.country_code}}" {{#if page.title}}data-page="{{dashcase page.title}}"{{/if}}>
+    <head>
+        <title>{{ head.title }}</title>
+        {{{ resourceHints }}}
+        {{{ head.meta_tags }}}
+        {{{ head.config }}}
+        {{#block "head"}} {{/block}}
+
+        <link href="{{ head.favicon }}" rel="shortcut icon">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        {{#if page.title.length}}
+            {{assignVar 'pageTitle' (JSONstringify page.title)}}
+            {{assignVar 'pageDescription' (JSONstringify page.content)}}
+        {{/if}}
+        {{#if category.name.length}}
+            {{assignVar 'pageTitle' (JSONstringify category.name)}}
+            {{assignVar 'pageDescription' (JSONstringify category.description)}}
+            {{assignVar 'pageUrl' (JSONstringify category.url)}}
+        {{/if}}
+        {{#if product.title.length}}
+            {{assignVar 'pageTitle' product.title}}
+            {{assignVar 'pageDescription' (JSONstringify product.meta_description)}}
+            {{assignVar 'pageImage' (JSONstringify product.main_image.data)}}
+            {{assignVar 'pageUrl' (JSONstringify product.url)}}
+            {{assignVar 'ogType' 'product'}}
+        {{else}}
+            {{assignVar 'ogType' 'website'}}
+        {{/if}}
+        {{#if template_file '===' 'pages/blog'}}
+            {{#if blog.post.title.length}}
+                {{assignVar 'pageTitle'  blog.post.title}}
+                {{assignVar 'pageDescription' (JSONstringify (limit blog.post.body 200))}}
+                {{assignVar 'pageUrl' (JSONstringify blog.post.url)}}
+            {{else}}
+                {{assignVar 'pageTitle'  blog.name}}
+                {{assignVar 'pageDescription' (JSONstringify blog.description)}}
+                {{assignVar 'pageUrl' (JSONstringify blog.url)}}
+            {{/if}}
+        {{/if}}
+
+        {{#or (if template_file '===' 'pages/category') (if template_file '===' 'pages/product') (if template_file '===' 'pages/blog')}}
+            <meta property="og:title" content="{{getVar 'pageTitle'}}" />
+            <meta property="og:description" content="{{getVar 'pageDescription'}}" />            
+            {{#or (if template_file '===' 'pages/product') (if template_file '===' 'pages/blog')}}
+                <meta property="og:image" content="{{getVar 'pageImage'}}" />
+            {{/or}}
+            <meta property="og:url" content="{{getVar 'pageUrl'}}" />
+            <meta property="og:type" content="{{getVar 'ogType'}}" />
+        {{/or}}
+
+        <script>
+            {{!-- Change document class from no-js to js so we can detect this in css --}}
+            document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+        </script>
+
+        {{> components/common/polyfill-script }}
+        <script>window.consentManagerTranslations = `{{{langJson 'consent_manager'}}}`;</script>
+
+        {{!-- Load Lazysizes script ASAP so images will appear --}}
+        <script>
+            {{!-- Only load visible elements until the onload event fires, after which preload nearby elements. --}}
+            window.lazySizesConfig = window.lazySizesConfig || {};
+            window.lazySizesConfig.loadMode = 1;
+        </script>
+        <script async src="{{cdn 'assets/dist/theme-bundle.head_async.js' resourceHint='preload' as='script'}}"></script>
+        
+        {{getFontsCollection font-display='block'}}
+        
+        <link rel="stylesheet" href="https://use.typekit.net/mcg0xgp.css">        
+        <script async src="{{cdn 'assets/dist/theme-bundle.font.js' resourceHint='preload' as='script'}}"></script>
+
+        {{{stylesheet '/assets/css/theme.css'}}}
+
+        {{{head.scripts}}}
+        
+        {{~inject 'storefrontToken' settings.storefront_api.token}}
+        {{~inject 'zoomSize' theme_settings.zoom_size}}
+        {{~inject 'productSize' theme_settings.product_size}}
+        {{~inject 'genericError' (lang 'common.generic_error')}}
+        {{~inject 'urls' urls}}
+        {{~inject 'secureBaseUrl' settings.secure_base_url}}
+        {{~inject 'cartId' cart_id}}
+        {{~inject 'template' template}}
+        {{~inject 'validationDictionaryJSON' (langJson 'validation_messages')}}
+        {{~inject 'validationFallbackDictionaryJSON' (langJson 'validation_fallback_messages')}}
+        {{~inject 'validationDefaultDictionaryJSON' (langJson 'validation_default_messages')}}
+        {{~inject 'carouselArrowAndDotAriaLabel' (lang 'carousel.arrow_and_dot_aria_label')}}
+        {{~inject 'carouselActiveDotAriaLabel' (lang 'carousel.active_dot_aria_label')}}
+        {{~inject 'carouselContentAnnounceMessage' (lang 'carousel.content_announce_message')}}
+        {{~inject "customer" customer}}
+        {{~inject 'store_hash' settings.store_hash}}
+        {{~inject 'settings' settings}}
+        {{~inject 'page_type' page_type}}
+        {{~inject 'currency_selector' currency_selector}}
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org/",
+                "@type": "Organization",
+                "name": "{{{settings.store_name}}}",
+                "url": "https://{{settings.request.host}}",
+                "logo": "{{getImageSrcset settings.store_logo.image 2x='140x80'}}",
+                "sameAs": [
+                    {{#each social_media}}
+                        "{{url}}"{{#if @last}}{{else}},{{/if}}
+                    {{/each}}
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <svg data-src="{{cdn 'img/icon-sprite.svg'}}" class="icons-svg-sprite"></svg>
+        <div class="wrapper">
+        {{> components/common/header }}
+        {{> components/common/body }}
+        {{> components/common/footer }}
+        {{> components/custom/modal-overlay}}
+        </div>
+        <script>window.__webpack_public_path__ = "{{cdn 'assets/dist/'}}";</script>
+        <script>
+            
+            {{!-- Exported in app.js --}}
+            function onThemeBundleMain() {
+                window.stencilBootstrap("{{page_type}}", {{jsContext}}).load();
+
+                function browserSupportsFormData() {
+                    return typeof FormData !== 'undefined' 
+                        && !!FormData.prototype.keys;
+                }
+                function loadFormDataPolyfillScript(src) {
+                    var formDataPolyfillScript = document.createElement('script');
+                    formDataPolyfillScript.src = src;
+                    formDataPolyfillScript.onerror = function () {
+                        console.error('Failed to load formData polyfill script ' + src);
+                    };
+                    document.body.appendChild(formDataPolyfillScript);
+                }
+
+                if (!browserSupportsFormData()) {
+                    loadFormDataPolyfillScript('{{cdn 'assets/dist/theme-bundle.polyfill_form_data.js'}}');
+                }
+            }
+            
+        </script>
+        <script>
+            window.freeShippingThreshold = {{theme_settings.free_shipping_threshold}};
+        </script>
+        <script async defer src="{{cdn 'assets/dist/theme-bundle.main.js' resourceHint='preload' as='script'}}" onload="onThemeBundleMain()"></script>
+
+        {{{footer.scripts}}}
+    </body>
+</html>

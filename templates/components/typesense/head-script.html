@@ -1,0 +1,16 @@
+{{!-- Typesense POC. Runs in <head>, before the page draws.
+      Marks the page as ours, so the CSS below shows our listing (placeholder cards first)
+      and hides BigCommerce's. If our code hasn't started within 8 seconds (for example a
+      script error), it shows BigCommerce's listing instead. --}}
+<style>
+    html:not(.ts-search) [data-ts-shell] { display: none !important; }
+    html.ts-search [data-bc-listing] { display: none !important; }
+</style>
+<script>
+    (function (html) {
+        html.classList.add('ts-search');
+        setTimeout(function () {
+            if (!html.classList.contains('ts-search--started')) html.classList.remove('ts-search');
+        }, 8000);
+    }(document.documentElement));
+</script>

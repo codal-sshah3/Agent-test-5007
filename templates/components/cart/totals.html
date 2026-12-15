@@ -1,0 +1,151 @@
+<ul class="order-summary">
+    <h3 class="order-summary__title">{{lang 'cart.order_summary'}}</h3>
+    <div class="free-shipping-progress">
+        <p class="free-shipping-text">
+            You're <strong><span class="free-shipping-remaining">${{theme_settings.free_shipping_threshold}}.00</span></strong> away from free shipping.
+        </p>
+
+        <div class="free-shipping-progress-bar">
+            <div class="free-shipping-progress-fill"></div>
+        </div>
+    </div>
+    {{#if cart.coupons}}
+        {{#each cart.coupons}}
+            <li class="order-summary__coupon">
+                <div class="order-summary__total-label">
+                    <strong>{{lang 'cart.coupons.code_label' code=code}}</strong>
+                    <div>
+                        <a href="{{remove_url}}">{{lang 'cart.coupons.remove'}}</a>
+                    </div>
+                </div>
+                <div class="order-summary__total-value">
+                    <span>{{discount.formatted}}</span>
+                </div>
+            </li>
+        {{/each}}
+    {{else}}
+        {{> components/cart/coupon-input}}
+    {{/if}}
+
+    <li class="order-summary__total">
+        <div class="order-summary__total-label">
+            <strong>{{lang 'cart.checkout.subtotal' quantity=cart.quantity}}:</strong>
+        </div>
+        <div class="order-summary__total-value">
+            {{#or customer (unless settings.hide_price_from_guests)}}
+                <span>{{cart.sub_total.formatted}}</span>
+            {{else}}
+                {{> components/common/login-for-pricing}}
+            {{/or}}
+        </div>
+    </li>
+    {{#if cart.gift_wrapping_cost.value}}
+        <li class="order-summary__total">
+            <div class="order-summary__total-label">
+                <strong>{{lang 'cart.checkout.gift_wrapping'}}:</strong>
+            </div>
+            <div class="order-summary__total-value">
+                <span>{{cart.gift_wrapping_cost.formatted}}</span>
+            </div>
+        </li>
+    {{/if}}
+    {{#if cart.fees}}
+        {{#each cart.fees}}
+            <li class="order-summary__total">
+                <div class="order-summary__total-label">
+                    <strong>{{display_name}}:</strong>
+                </div>
+                <div class="order-summary__total-value">
+                    <span>{{cost.formatted}}</span>
+                </div>
+            </li>
+        {{/each}}
+    {{/if}}
+    {{#if cart.shipping_handling.show_estimator}}
+        <li class="order-summary__total">
+            <div class="order-summary__total-label">
+                <strong>{{lang 'cart.checkout.shipping'}}:</strong>
+            </div>
+            {{#if shipping_cost}}
+                <div class="cart-total-value">
+                    <div class="subtotal shipping-estimate-show">
+                        <a href="#" class="shipping-estimate-value">{{shipping_cost.formatted}}</a>
+                    </div>
+                </div>
+            {{else}}
+                <div class="cart__add-info">
+                    <span class="shipping-estimate-show__btn-name">TBD</span>
+                </div>
+            {{/if}}
+
+        </li>
+    {{/if}}
+    {{#each cart.taxes}}
+        {{#unless included}}
+            <li class="order-summary__total">
+                <div class="order-summary__total-label">
+                    <strong>{{name}}:</strong>
+                </div>
+                <div class="order-summary__total-value">
+                    <span>{{cost.formatted}}</span>
+                </div>
+            </li>
+        {{/unless}}
+    {{/each}}
+    {{#if cart.discount }}
+        <li class="order-summary__total">
+            <div class="order-summary__total-label">
+                <strong>{{lang 'cart.discount'}}:</strong>
+            </div>
+            <div class="order-summary__total-value">
+                {{cart.discount.formatted}}
+            </div>
+        </li>
+    {{/if}}
+    {{#if settings.gift_certificates_enabled}}
+        {{#each cart.gift_certificates}}
+            <li class="order-summary__total">
+                <div class="order-summary__total-label">
+                    <strong>{{lang 'cart.gift_certificates.code_label' code=code}}</strong>
+                    <span>
+                        {{remaining.formatted}} | <a href="{{remove_url}}">{{lang 'cart.gift_certificates.remove'}}</a>
+                    </span>
+                </div>
+                <div class="order-summary__total-value">
+                    {{used.formatted}}
+                </div>
+            </li>
+        {{/each}}
+        <li class="order-summary__total">
+            <div class="order-summary__total-label">
+                <strong>{{lang 'cart.gift_certificates.gift_certificate'}}:</strong>
+            </div>
+            {{> components/cart/gift-certificate-input}}
+        </li>
+    {{/if}}
+    {{#each cart.taxes}}
+        {{#if included}}
+            <li class="order-summary__total">
+                <div class="order-summary__total-label">
+                    <strong>{{concat name (lang 'cart.included_in_total')}}:</strong>
+                </div>
+                <div class="order-summary__total-value">
+                    <span>{{cost.formatted}}</span>
+                </div>
+            </li>
+        {{/if}}
+    {{/each}}
+    <hr>
+    <li class="order-summary__total">
+        <div class="order-summary__total-label">
+            <strong>{{lang 'cart.checkout.total'}}:</strong>
+        </div>
+        <div class="order-summary__total-value order-summary__total-grandTotal">
+            {{#or customer (unless settings.hide_price_from_guests)}}
+                <span>{{cart.grand_total.formatted}}</span>
+            {{else}}
+                {{> components/common/login-for-pricing}}
+            {{/or}}
+        </div>
+    </li>
+</ul>

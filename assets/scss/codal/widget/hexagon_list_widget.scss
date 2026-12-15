@@ -1,0 +1,129 @@
+.section-hex {
+	padding: 46px 0 8.7rem;
+	background-color: stencilColor(c-light-grey);
+  
+	@include breakpoint-down(tablet) {
+	  padding: 3rem 0;
+	}
+  }
+  
+  .features {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 9.8rem;
+  
+	@include breakpoint-down(tablet) {
+	  gap: 5rem;
+	  grid-template-columns: repeat(2, 1fr);
+	}
+  
+	@include breakpoint-down(mobile) {
+	  grid-template-columns: repeat(1, 1fr);
+	  gap: 3.8rem;
+	}
+  }
+  
+  .features--cols2 {
+	grid-template-columns: repeat(2, 1fr);
+	gap: 4rem;
+  
+	@include breakpoint-down(mobile) {
+	  grid-template-columns: repeat(1, 1fr);
+	  gap: 3.8rem;
+	}
+  }
+  .feature {
+	text-align: center;
+	font-size: 1.2rem;
+  
+	.feature__image {
+	  margin-bottom: 1.8rem;
+	}
+  
+	h6, h3 {
+	  @include breakpoint-down(mobile) {
+		font-size: 1.6rem;
+	  }
+	  font-size: 1.6rem;
+	  line-height: 1.3;
+	  font-weight: 800;
+	  text-transform: uppercase;
+	  font-family: stencilFontFamily('gothic');
+	  color: stencilColor(c-primary-black);
+	  margin-bottom: 0.8rem;
+	  letter-spacing: -0.02em;
+	}
+  }
+  
+  .feature--white {
+	color: stencilColor('c-white');
+  
+	h6 {
+	  color: stencilColor('c-white');
+	}
+  }
+  
+  .section-hex {
+	@include breakpoint-down(tablet) {
+	  padding: 3rem 0;
+	}
+	padding: 46px 0 8.7rem;
+	background-color: stencilColor(c-light-grey);
+  
+	.section__head {
+	  max-width: 56.5rem;
+	  margin: 0 auto 6rem;
+	  text-align: center;
+  
+	  @include breakpoint-down(mobile) {
+		margin-bottom: 4rem;
+	  }
+	}
+	.section__entry {
+	  font-size: 1.5rem;
+	  color: stencilColor(c-base);
+	}
+	.section__label {
+	  font-size: 1.4rem;
+	  font-weight: 600;
+	  display: inline-block;
+	  position: relative;
+	  padding-top: 0.9rem;
+	  text-transform: uppercase;
+	  color: stencilColor(c-red);
+	  margin-bottom: 2.4rem;
+  
+	  &:before {
+		content: "";
+		display: inline-block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 0.3rem;
+        background-image: url("#{$base_store}content/brand-line.jpg");
+        background-size: contain;
+	  }
+	}
+	.section__label {
+	  font-weight: 300;
+	  line-height: 1.2;
+	  color: stencilColor(c-primary-black);
+	}
+  
+	.section__title {
+	  font-family: stencilFontFamily('gothic');
+	  font-style: normal;
+	  font-weight: 300;
+	  font-size: 3.2rem;
+	  line-height: 120%;
+	  color: stencilColor(c-primary-black);
+	}
+	.section__title strong {
+	  text-transform: uppercase;
+	  display: block;
+	  font-weight: 800;
+	  color: stencilColor('c-primary-blue-light');
+	  margin-top: 0.4rem;
+	}
+  }

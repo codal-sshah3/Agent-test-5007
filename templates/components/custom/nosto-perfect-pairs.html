@@ -1,0 +1,63 @@
+<div id="perfect-pairs-section">
+    <div class="shell">
+        <div class="section-primary">
+            <div class="section__bar">
+                <h6 class="section__label">YOU MIGHT BE INTERESTED IN</h6>
+            </div>
+            <div class="row">
+                <div class="heading-container">
+                    <h2>Perfect<strong>Pairs</strong></h2>
+                </div>
+                <a href="#">
+                    <div class="card-container"></div>
+                </a>
+                <div class="add-symbol">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#231F20"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+                </div>
+                <a href="#">
+                    <div class="card-container"></div>
+                </a>
+                <div class="price-add-to-cart">
+                    <h3></h3>
+                    {{#if customer }}
+                        <button href="#" id="pairsATC" class="button button-primary">ADD BOTH TO CART</button>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Called from Nosto App 
+    function nostofyPerfectPairs(data) {
+        const cardContainers = document.querySelectorAll('.card-container');
+        let totalPrice = 0;
+
+        cardContainers.forEach((card, index) => {
+            if (data[index]) {
+                const item = data[index];
+                const parentLink = card.closest('a');
+                parentLink.setAttribute('href', `/${item.Handle}/`);
+
+                card.innerHTML = `
+                    <img src="${item.image}" width="88" height="88" alt="${item.name}">
+                    <div class="product-content">
+                        <h3 class="title">${item.name}</h3>
+                        <span class="sku">${item.sku}</span>
+                        <span class="price">$${parseFloat(item.price).toFixed(2)}</span>
+                    </div>
+                    <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0079C1">
+                        <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/>
+                    </svg>
+                `;
+                card.setAttribute('data-product-id', item.productId);
+                card.setAttribute('data-variant-id', item.variantId);
+                totalPrice += parseFloat(item.price);
+            }
+        });
+
+        const totalPriceElement = document.querySelector('.price-add-to-cart h3');
+        totalPriceElement.textContent = `$${totalPrice.toFixed(2)}`;
+    }
+</script>

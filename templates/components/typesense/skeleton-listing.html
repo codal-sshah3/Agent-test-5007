@@ -1,0 +1,18 @@
+{{!-- Typesense POC: a placeholder sort bar and product cards, shown until the real ones arrive --}}
+<div class="ts-skeleton" aria-hidden="true">
+    <div class="ts-skeleton-bar">
+        <span class="ts-skeleton-pill"></span>
+        <span class="ts-skeleton-line ts-skeleton-line--short"></span>
+    </div>
+    <ul class="productGrid">
+        {{#for 1 8}}
+            <li class="product">
+                <div class="ts-skeleton-card">
+                    <span class="ts-skeleton-image"></span>
+                    <span class="ts-skeleton-line"></span>
+                    <span class="ts-skeleton-line ts-skeleton-line--short"></span>
+                </div>
+            </li>
+        {{/for}}
+    </ul>
+</div>

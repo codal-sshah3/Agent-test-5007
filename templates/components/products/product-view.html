@@ -1,0 +1,877 @@
+{{inject 'outOfStockDefaultMessage' (lang 'products.out_of_stock_default_message')}}
+<style>
+    .stock-status-variant, .promo-msg{ display: none; }
+
+    {{#each gql.data.site.product.variants.edges}}
+        .productView{{#each node.options.edges}}
+        {{#each node.values.edges}}:has(:is(input, option)[value="{{node.entityId}}"]:checked)
+        {{/each}}
+    {{/each}} {
+            .stock-status-variant[data-variant-id="{{node.entityId}}"],
+            .promo-msg[data-variant-id="{{node.entityId}}"] { 
+                display: block; 
+            }
+        }
+    {{/each}}
+
+</style>
+{{assignVar 'discontinued' 'false'}}
+{{#each product.custom_fields}}
+    {{#if name '===' 'discontinued'}}
+        {{#if value '===' 'true'}}
+            {{assignVar 'discontinued' 'true'}}
+        {{/if}}
+    {{/if}}
+{{/each}}
+
+{{assignVar "hasapplicationRange" "false"}}
+    {{#each gql.data.site.product.variants.edges}}
+            {{#each node.metafields.edges}}
+                {{#if node.key '==' "application_range"}}
+            {{#if node.value}}
+                {{assignVar "hasapplicationRange" "true"}}
+            {{/if}}
+            {{/if}}
+            {{/each}}
+    {{/each}}
+
+<div class="productView"
+    data-event-type="product"
+    data-entity-id="{{product.id}}"
+    data-name="{{product.title}}"
+    data-product-category="
+    {{#each product.category}}
+        {{#if @last}}{{this}}{{else}}{{this}}, {{/if}}
+    {{/each}}"
+    data-product-brand="{{product.brand.name}}"
+    data-product-price="
+    {{#or customer (unless settings.hide_price_from_guests)}}
+        {{#if product.price.with_tax}}
+            {{product.price.with_tax.value}}
+        {{else}}
+            {{product.price.without_tax.value}}
+        {{/if}}
+    {{else}}
+        {{lang 'common.login_for_pricing'}}
+    {{/or}}"
+    data-product-variant="single-product-option">
+    
+    {{#each product.reviews.messages}}
+        {{#if error}}
+            {{> components/common/alert/alert-error error}}
+        {{/if}}
+        {{#if success}}
+            {{> components/common/alert/alert-success success}}
+        {{/if}}
+    {{/each}}
+    <div class="shell">
+
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+    <div class="product__cols">
+    
+        {{!--
+            Note that these image sizes are coupled to image sizes used in /assets/js/theme/common/product-details.js
+            for variant/rule image replacement
+        --}}
+        {{#if product.images.length '>' 1 }}
+        {{> components/carousel-content-announcement}}
+        {{/if}}
+        <section class="product__col--size-1">
+            <div class="product__images">
+                <div class="slider-thumbs" data-slick='{
+                    "slidesToShow": {{add (length product.images) (length product.videos.list)}},
+                    "slidesToScroll": 1,
+                    "focusOnSelect": true,
+                    "arrows": false,
+                    "asNavFor": ".slider-product",
+                    "vertical": true
+                }'>
+                    {{#each product.images}}
+                        <div class="slider__slide">
+                            <figure>
+                                <img src="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.thumb_size}}" alt="{{alt}}">
+                            </figure>
+                        </div>
+                    {{/each}}
+                    {{#each product.videos.list}}
+                        <div class="slider__slide">
+                            <figure>
+                                <img src="//i.ytimg.com/vi/{{id}}/default.jpg" alt="{{title_short}}">
+                            </figure>
+                            <span class="button-play">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><mask id="a" width="24" height="24" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#D9D9D9" d="M0 0h24v24H0z"/></mask><g mask="url(#a)"><path fill="#fff" d="M8.5 18.096V5.904L18.077 12 8.5 18.096ZM10 15.35 15.27 12 10 8.65v6.7Z"/></g></svg>
+                            </span>
+                        </div>
+                    {{/each}}
+                </div>
+
+                {{#if product.main_image '==' null}}
+                    <div class="slider-product" data-slick='{
+                        "slidesToShow": 1,
+                        "slidesToScroll": 1,
+                        "asNavFor": ".slider-thumbs",
+                        "prevArrow": ".slider__prev",
+                        "nextArrow": ".slider__next"
+                    }'>                    
+                        <div class="slider__slide">
+                            <figure>
+                                <img src="{{getImageSrcset (cdn theme_settings.default_image_product)}}" alt="{{alt}}">
+                            </figure>
+                        </div>
+                    </div>
+                {{/if}}
+                
+                
+                <div class="slider-product"
+                    data-slick='{
+                        "adaptiveHeight": true,
+                        "slidesToShow": 1,
+                        "slidesToScroll": 1,
+                        "asNavFor": ".slider-thumbs",
+                        "speed": 10,
+                        "prevArrow": ".slider__prev",
+                        "nextArrow": ".slider__next"
+                    }'>
+                    {{#each product.images}}
+                        <div class="slider__slide" {{#if @index '==' 0}}style="position:relative"{{/if}}>
+                            {{#if @index '==' 0}}
+                                {{#filter ../product.custom_fields 'product_badge' property='name'}}
+                                    <div class="product_badge{{#if value '==' "New"}} bold-style{{/if}}"> <svg width="8" height="11" viewBox="0 0 8 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 7.79263V3.20757L4 0.915039L0 3.20757V7.79263L4 10.0852L8 7.79263Z" {{#unless value '==' "New"}}fill="#C60C46"{{else}}fill="#FFFFFF"{{/unless}}/>
+                                        </svg>
+                                        {{value}}
+                                    </div> 
+                                {{/filter}}
+                            {{/if}}
+                            <figure>
+                                <img src="{{getImageSrcset this (cdn ../theme_settings.default_image_product) 1x=../theme_settings.productgallery_size}}" alt="Product image">
+                            </figure>
+                        </div>
+                    {{/each}}
+                    
+                    {{#each product.videos.list}}
+                        <div class="slider__slide" style="position: relative;">
+                            <figure class="plyr-video">
+                                <img src="https://i.ytimg.com/vi/{{id}}/hqdefault.jpg" data-video="{{id}}" alt="{{title_short}}">
+                            </figure>
+                            <span class="button-play">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><mask id="a" width="24" height="24" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#D9D9D9" d="M0 0h24v24H0z"/></mask><g mask="url(#a)"><path fill="#fff" d="M8.5 18.096V5.904L18.077 12 8.5 18.096ZM10 15.35 15.27 12 10 8.65v6.7Z"/></g></svg>
+                            </span>
+                        </div>
+                    {{/each}}
+                </div>
+                {{#or  (if product.videos.list.length '>' 0) (if product.images.length '>' 1)}}
+                    <div class="slider__actions hidden">
+                        <button type="button" class="slider__prev">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="12" viewBox="0 0 8 12" fill="none">
+                                <path d="M6 11.6537L0.346252 5.99994L6 0.346191L7.05375 1.39994L2.45375 5.99994L7.05375 10.5999L6 11.6537Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="slider__next">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="8" height="12" viewBox="0 0 8 12" fill="none">
+                                <path d="M4.94625 5.99994L0.346252 1.39994L1.4 0.346191L7.05375 5.99994L1.4 11.6537L0.346252 10.5999L4.94625 5.99994Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                {{/or}}              
+            </div>
+        
+            <div class="accordion-product js-accordion-product product-description">          
+                <div class="accordion__section is-active">
+                    <div class="accordion__head product-description-head">
+                        <p>{{lang "products.description"}}</p>                            
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                    </div>
+                    <div class="accordion__body product-description-body">
+                        <div class="grid-flex grid-flex--space-between">
+                            <div class="grid__col grid__col--size-1">
+                            {{{product.description}}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {{assignVar "hasQuote" "false"}}
+            {{#each product.custom_fields}}
+                {{#if name '==' "quote"}}
+                    {{assignVar "hasQuote" "true"}}
+                {{/if}}
+            {{/each}}
+
+            {{#if (getVar "hasQuote") '==' "true"}}
+                <div class="accordion-product js-accordion-product">          
+                    <div class="accordion__section">
+                        <div class="accordion__head product-testimonials-head">
+                            <p>{{lang "products.testimonials"}}</p>                            
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10">
+                                <path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/>
+                            </svg>
+                        </div>
+
+                        <div class="accordion__body product-testimonials-body">
+                            <div class="grid-flex grid-flex--space-between">
+                                <div class="grid__col grid__col--size-1">
+
+                                    {{#each product.custom_fields}}
+                                        {{#if name '==' "quote"}}
+                                            <p class="testimonial-quote">{{value}}</p>
+                                        {{/if}}
+                                    {{/each}}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+        </section>
+        <section class="productView-details product-data product__col--size-2">
+            <section>
+                <div class="productView-product product__content">
+                    <div class="productView-meta">
+                        
+                        {{assignVar "productStock" ""}}
+                        {{#each gql.data.site.product.metafields.edges}}
+                            {{#if node.key '==' "stock_status"}}
+                                {{assignVar "productStock" node.value}}
+                            {{/if}}
+                        {{/each}}
+
+                        {{#if gql.data.site.product.variants.edges}}
+                            {{#each gql.data.site.product.variants.edges}}
+
+                                {{assignVar "stockValue" ""}}
+                                {{#each node.metafields.edges}}
+                                    {{#if node.key '==' "stock_status"}}
+                                        {{assignVar "stockValue" node.value}}
+                                    {{/if}}
+                                {{/each}}
+
+                                {{#unless (getVar "stockValue")}}
+                                    {{assignVar "stockValue" (getVar "productStock")}}
+                                {{/unless}}
+
+                                {{#if (getVar "stockValue")}}
+                                    <div class="stock-status-variant" data-variant-id="{{node.entityId}}">
+                                        <p class="stock-status">
+                                            <svg style="{{#if (getVar 'stockValue') '==' 'In Stock'}}fill: #4CAF50;{{else if (getVar 'stockValue') '==' 'Backordered'}}fill: #C10000;{{else}}fill: #0079C1;{{/if}}"><use href="#icon-hexagon-plain"></use></svg>{{{getVar "stockValue"}}}
+                                        </p>
+                                    </div>
+                                {{/if}}
+
+                            {{/each}}
+                        {{else}}
+                            {{#each gql.data.site.product.metafields.edges}}
+                                {{#if node.key '==' "stock_status"}}
+                                    <p class="stock-status"><svg style="{{#if node.value '==' 'In Stock'}}fill: #4CAF50;{{else if node.value '==' 'Backordered'}}fill: #C10000; {{else}}fill: #0079C1; {{/if}}"><use href="#icon-hexagon-plain"></use></svg>{{{node.value}}}</p>
+                                {{/if}}
+                            {{/each}}
+                        {{/if}}
+
+                        {{#if (getVar 'discontinued') '===' 'false'}}
+                            <span data-product-sku class="product__number">{{product.sku}}</span>
+                        {{/if}}
+                        <div class="product__info" 
+                            {{#if gql.data.site.product.variants.edges.length '==' 1}}single-variant-id="{{gql.data.site.product.variants.edges.[0].node.entityId}}{{/if}}"
+                        >
+                            <div class="ratings-product">
+                                <!-- START SiteVibes Product Review Rating Widget -->
+                                <div id="sitevibes-star-rating-widget"></div>
+                                <!-- END SiteVibes Product Review Rating Widget -->
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="productView-title">{{product.title}}</h1>
+                    {{#each product.custom_fields}}
+                        {{#if name '===' "short_description"}}
+                            <p>{{value}}</p>
+                        {{/if}}
+                     {{/each}}
+                    {{!-- 1. Product-level promo_msg --}}
+                    {{assignVar "productPromo" ""}}
+                    {{#each gql.data.site.product.metafields.edges}}
+                        {{#if node.key '==' "promo_msg"}}
+                            {{#if node.value}}
+                                {{assignVar "productPromo" node.value}}
+                            {{/if}}
+                        {{/if}}
+                    {{/each}}
+
+                    {{!-- 2. Brand-level promo_msg --}}
+                    {{assignVar "brandPromo" ""}}
+                    {{#each gql.data.site.product.brand.metafields.edges}}
+                        {{#if node.key '==' "promo_msg"}}
+                            {{#if node.value}}
+                                {{assignVar "brandPromo" node.value}}
+                            {{/if}}
+                        {{/if}}
+                    {{/each}}
+
+                    {{!-- 3. Channel-level promo_msg --}}
+                    {{assignVar "channelPromo" ""}}
+                    {{#each gql.data.channel.metafields.edges}}
+                        {{#if node.key '==' "promo_msg"}}
+                            {{#if node.value}}
+                                {{assignVar "channelPromo" node.value}}
+                            {{/if}}
+                        {{/if}}
+                    {{/each}}
+
+                    {{#if gql.data.site.product.variants.edges}}
+                        {{#each gql.data.site.product.variants.edges}}
+
+                            {{!-- 4. Reset for this variant --}}
+                            {{assignVar "promoValue" ""}}
+                            {{assignVar "promoClass" ""}}
+
+                            {{!-- 5. Variant-level message --}}
+                            {{#each node.metafields.edges}}
+                                {{#if node.key '==' "promo_msg"}}
+                                    {{#if node.value}}
+                                        {{assignVar "promoValue" node.value}}
+                                    {{/if}}
+                                {{/if}}
+                            {{/each}}
+
+                            {{!-- 6. No variant message: product message --}}
+                            {{#unless (getVar "promoValue")}}
+                                {{#if (getVar "productPromo")}}
+                                    {{assignVar "promoValue" (getVar "productPromo")}}
+                                    {{assignVar "promoClass" "promo-msg-product"}}
+                                {{/if}}
+                            {{/unless}}
+
+                            {{!-- 7. No product message: brand message --}}
+                            {{#unless (getVar "promoValue")}}
+                                {{#if (getVar "brandPromo")}}
+                                    {{assignVar "promoValue" (getVar "brandPromo")}}
+                                    {{assignVar "promoClass" "promo-msg-brand"}}
+                                {{/if}}
+                            {{/unless}}
+
+                            {{!-- 8. No brand message: channel message --}}
+                            {{#unless (getVar "promoValue")}}
+                                {{#if (getVar "channelPromo")}}
+                                    {{assignVar "promoValue" (getVar "channelPromo")}}
+                                    {{assignVar "promoClass" "promo-msg-channel"}}
+                                {{/if}}
+                            {{/unless}}
+
+                            {{!-- 9. One block per variant (nothing if no message at any level) --}}
+                            {{#if (getVar "promoValue")}}
+                                <div class="pdp-promo promo-msg {{getVar "promoClass"}}" data-variant-id="{{node.entityId}}">
+                                    <p>{{{getVar "promoValue"}}}</p>
+                                </div>
+                            {{/if}}
+
+                        {{/each}}
+
+                    {{else}}
+                        {{!-- No variants: product, then brand, then channel --}}
+                        {{#if (getVar "productPromo")}}
+                            <div class="pdp-promo promo-msg-product">
+                                <p>{{{getVar "productPromo"}}}</p>
+                            </div>
+                        {{else if (getVar "brandPromo")}}
+                            <div class="pdp-promo promo-msg-brand">
+                                <p>{{{getVar "brandPromo"}}}</p>
+                            </div>
+                        {{else if (getVar "channelPromo")}}
+                            <div class="pdp-promo promo-msg-channel">
+                                <p>{{{getVar "channelPromo"}}}</p>
+                            </div>
+                        {{/if}}
+                    {{/if}}
+                    {{#if (getVar 'discontinued') '===' 'true'}}
+                        <div class="alertBox alertBox--info discontinued">
+                            <p>{{{lang 'products.discontinued_message'}}}</p>
+                        </div> 
+                    {{/if}}
+                    
+                    <div class="product__price"><div data-product-price-without-tax>{{product.price.without_tax.formatted}}</div>
+                        {{#or (if customer) (if in_development '==' true)}}
+                            {{> components/custom/list-price product-variant-metafields=product-variant-metafields line="Special Account Savings Applied"}}
+                        {{/or}}
+                        {{#if (getVar "hasapplicationRange") '==' "true"}}
+                            {{> components/custom/application_range}}
+                        {{/if}}
+
+                    </div>
+
+                    {{{region name="product_below_price"}}}
+                    
+                    <div class="productView-options">
+                        {{#if (getVar 'discontinued') '===' 'false'}}
+                            <form class="form" method="post" action="{{product.cart_url}}" enctype="multipart/form-data"
+                                data-cart-item-add>
+                                <input type="hidden" name="action" value="add">
+                                <input type="hidden" name="product_id" value="{{product.id}}"/>
+                                {{#if product.cart_order_source}}
+                                    <input type="hidden" name="cart_order_source" value="{{product.cart_order_source}}"/>
+                                {{/if}}
+                                <div data-product-option-change style="display:none;">
+                                    {{inject 'showSwatchNames' theme_settings.show_product_swatch_names}}
+
+                                    {{#each product.options}}    
+                                        <div class="productView-option-displayName">
+                                            {{display_name}}
+                                        </div>
+                                        {{#if partial '===' 'set-select'}}
+                                            {{> components/products/options/set-select variantids=../gql}}
+                                        {{else}}
+                                            {{{dynamicComponent 'components/products/options'}}}
+                                        {{/if}}
+                                    {{/each}}
+                                </div>
+                                <div class="form-field form-field--stock{{#unless product.stock_level}} u-hiddenVisually{{/unless}}">
+                                    <label class="form-label form-label--alternate">
+                                        {{lang 'products.current_stock'}}
+                                        <span data-product-stock>{{product.stock_level}}</span>
+                                    </label>
+                                </div>
+                                
+                                {{#if in_development '==' true}}
+                                
+                                    {{> components/products/add-to-cart with_wallet_buttons=true}}
+                                
+                                    <div class="box">
+                                        <p class="box__title">
+                                        <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M8.75 14.25H10.25V8.5H8.75V14.25ZM9.5 6.7885C9.72883 6.7885 9.92067 6.71108 10.0755 6.55625C10.2303 6.40142 10.3077 6.20958 10.3077 5.98075C10.3077 5.75192 10.2303 5.56008 10.0755 5.40525C9.92067 5.25058 9.72883 5.17325 9.5 5.17325C9.27117 5.17325 9.07933 5.25058 8.9245 5.40525C8.76967 5.56008 8.69225 5.75192 8.69225 5.98075C8.69225 6.20958 8.76967 6.40142 8.9245 6.55625C9.07933 6.71108 9.27117 6.7885 9.5 6.7885ZM9.50175 19C8.18775 19 6.95267 18.7507 5.7965 18.252C4.64033 17.7533 3.63467 17.0766 2.7795 16.2218C1.92433 15.3669 1.24725 14.3617 0.74825 13.206C0.249417 12.0503 0 10.8156 0 9.50175C0 8.18775 0.249333 6.95267 0.748 5.7965C1.24667 4.64033 1.92342 3.63467 2.77825 2.7795C3.63308 1.92433 4.63833 1.24725 5.794 0.74825C6.94967 0.249417 8.18442 0 9.49825 0C10.8123 0 12.0473 0.249333 13.2035 0.748C14.3597 1.24667 15.3653 1.92342 16.2205 2.77825C17.0757 3.63308 17.7528 4.63833 18.2518 5.794C18.7506 6.94967 19 8.18442 19 9.49825C19 10.8123 18.7507 12.0473 18.252 13.2035C17.7533 14.3597 17.0766 15.3653 16.2218 16.2205C15.3669 17.0757 14.3617 17.7528 13.206 18.2518C12.0503 18.7506 10.8156 19 9.50175 19Z" fill="white"/>
+                                        </svg>                                        {{lang "products.ready_buy-cta"}}
+                                        </p>
+                                        <p class="productView-login-statement">{{lang "common.login_statement_long_new"}}</p>
+                                        <div class="box__actions">
+                                            <p><a href="/#/login">Sign in</a> or <a href="/#/login">Register</a></p>
+                                        </div>
+                                        <div class="box_secondary_title">{{lang 'common.order_upsell_pdp'}}</div>
+                                    </div>
+                                {{else}}
+                                    {{#if customer}}
+                                    {{> components/products/add-to-cart with_wallet_buttons=true}}
+                                    {{else}}
+                                        <div class="box">
+                                            <p class="box__title">
+                                                <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M8.75 14.25H10.25V8.5H8.75V14.25ZM9.5 6.7885C9.72883 6.7885 9.92067 6.71108 10.0755 6.55625C10.2303 6.40142 10.3077 6.20958 10.3077 5.98075C10.3077 5.75192 10.2303 5.56008 10.0755 5.40525C9.92067 5.25058 9.72883 5.17325 9.5 5.17325C9.27117 5.17325 9.07933 5.25058 8.9245 5.40525C8.76967 5.56008 8.69225 5.75192 8.69225 5.98075C8.69225 6.20958 8.76967 6.40142 8.9245 6.55625C9.07933 6.71108 9.27117 6.7885 9.5 6.7885ZM9.50175 19C8.18775 19 6.95267 18.7507 5.7965 18.252C4.64033 17.7533 3.63467 17.0766 2.7795 16.2218C1.92433 15.3669 1.24725 14.3617 0.74825 13.206C0.249417 12.0503 0 10.8156 0 9.50175C0 8.18775 0.249333 6.95267 0.748 5.7965C1.24667 4.64033 1.92342 3.63467 2.77825 2.7795C3.63308 1.92433 4.63833 1.24725 5.794 0.74825C6.94967 0.249417 8.18442 0 9.49825 0C10.8123 0 12.0473 0.249333 13.2035 0.748C14.3597 1.24667 15.3653 1.92342 16.2205 2.77825C17.0757 3.63308 17.7528 4.63833 18.2518 5.794C18.7506 6.94967 19 8.18442 19 9.49825C19 10.8123 18.7507 12.0473 18.252 13.2035C17.7533 14.3597 17.0766 15.3653 16.2218 16.2205C15.3669 17.0757 14.3617 17.7528 13.206 18.2518C12.0503 18.7506 10.8156 19 9.50175 19Z" fill="white"/>
+                                                </svg>  
+                                                {{lang "products.ready_buy-cta"}}
+                                            </p>
+                                            <p class="productView-login-statement">{{lang "common.login_statement_long_new"}}</p>
+                                            <div class="box__actions">
+                                                <p><a href="/#/login">Sign in</a> or <a href="/#/login">Register</a></p>
+                                            </div>
+                                            <div class="box_secondary_title">{{lang 'common.order_upsell_pdp'}}</div>
+                                        </div>
+                                    {{/if}}
+                                {{/if}}
+                                
+
+                                {{#if product.out_of_stock}}
+                                    {{#if product.out_of_stock_message}}
+                                        {{> components/common/alert/alert-error product.out_of_stock_message}}
+                                    {{else}}
+                                        {{> components/common/alert/alert-error (lang 'products.sold_out')}}
+                                    {{/if}}
+                                {{/if}}
+                            </form>
+                        {{/if}}
+                        {{#if settings.show_wishlist}}
+                            {{> components/common/wishlist-dropdown}}
+                        {{/if}}
+                    </div>
+                </div>
+            </section>
+            <div class="productView-product__additional-info">
+                <div class="productView-info-box">
+                    <div class="productView-info-item">
+                        <svg>
+                            <use href="#icon-shipping"></use>
+                        </svg>
+                        <span>
+                            {{lang 'products.free_shipping'}}
+                            <a href="/shipping-policy">{{lang 'products.shipping_policy'}}</a>
+                        </span>
+                    </div>
+                    <div class="productView-info-item">
+                        <svg>
+                            <use href="#icon-returns"></use>
+                        </svg>
+                        <span>
+                            {{lang 'products.hassle_free_returns'}}
+                            <a href="/return-policy-warranty-information">{{lang 'products.return_policy_warranty_info'}}</a>
+                        </span>
+                    </div>
+                </div>
+                {{#each metafields.edges}}
+                    {{#if node.key '==' "benefits"}}
+                        <div class="productView-benefits">
+                            <div class="benefits__head">
+                                <p>{{lang "products.benefits"}}</p>
+                            </div>
+                            <div class="benefits__body">
+                                <div class="benefits-features-alt">
+                                    {{#JSONparse node.value}}            
+                                        {{#each this}}                                                                                        
+                                        <div class="benefits-feature-alt">
+                                            <figure class="benefits-feature__image">
+                                                <img src="{{last (split image 'https://bisco-inc-b2b.mybigcommerce.com')}}" alt="{{name}}" width="64" height="75">
+                                            </figure>
+                                            <div class="benefits-feature__content">
+                                                <h3>{{name}}</h3>
+                                                <p>{{description}}</p>
+                                            </div>
+                                        </div>
+                                        {{/each}}
+                                    {{/JSONparse}}                                    
+                                </div>
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/each}}
+                    
+                {{assignVar "hasInTheBox" "false"}}
+                {{#each gql.data.site.product.metafields.edges}}
+                    {{#if node.key '==' "in_the_box"}}
+                        {{#if node.value}}
+                            {{assignVar "hasInTheBox" "true"}}
+                        {{/if}}
+                    {{/if}}
+                {{/each}}
+
+                {{#each gql.data.site.product.variants.edges}}
+                    {{#each node.metafields.edges}}
+                        {{#if node.key '==' "in_the_box"}}
+                        {{#if node.value}}
+                            {{assignVar "hasInTheBox" "true"}}
+                        {{/if}}
+                        {{/if}}
+                    {{/each}}
+                {{/each}}
+
+                {{#if (getVar "hasInTheBox") '==' "true"}}
+                    {{> components/custom/in-the-box}}
+                {{/if}}
+                
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "faq"}} 
+                        <div class="productView-info-faqScroll-container">
+                            <span class="faqScroll-text">
+                                {{lang 'products.still_questions'}}
+                            </span>
+                            <span class="faqScroll-link" onclick="document.getElementById('productView-faq').scrollIntoView({behavior:'smooth'});">
+                                {{lang 'products.frequently_asked'}}
+                            </span>
+                        </div>
+                    {{/if}}
+                {{/each}}
+
+                <div class="accordion-product js-accordion-product product-description-mobileView">               
+                    <div class="accordion__section is-active">
+                        <div class="accordion__head product-description-head-mobileView">
+                            <p>{{lang "products.description"}}</p>                            
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                        </div>
+                        <div class="accordion__body product-description-body">
+                            <div class="grid-flex grid-flex--space-between">
+                                <div class="grid__col grid__col--size-1">
+                                {{{product.description}}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-product js-accordion-product">          
+                    <div class="accordion__section">
+                        <div class="accordion__head product-testimonials-head">
+                            <p>{{lang "products.testimonials"}}</p>                            
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                        </div>
+                        <div class="accordion__body">
+                            <div class="grid-flex grid-flex--space-between">
+                                <div class="grid__col grid__col--size-1">
+                                    {{#each product.custom_fields}}
+                                        {{#if name '==' "quote"}}
+                                            <p class="testimonial-quote">
+                                                {{value}} 
+                                            </p>
+                                        {{/if}}
+                                    {{/each}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+
+    <article class="productView-description"> 
+        
+        <section class="section-accordion">
+            <div class="shell">
+                <div class="accordion-product js-accordion-product">
+                
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "instructions"}}                
+                        <div class="accordion__section">
+                            <div class="accordion__head">
+                                <p>{{lang "products.instructions"}}</p>            
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                            </div>      
+                            <div class="accordion__body">
+                    {{/if}}
+                {{/each}}
+
+
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "instructions"}}  
+                        <div class="cards">
+                            {{#JSONparse node.value}}            
+                                {{#each this}}
+                                    {{#if name}}
+                                        <div class="card">   
+                                            <div class="card__inner">
+                                                    <img src="{{cdn 'webdav:ico-download.svg'}}" alt="Download Icon" width="16" height="16">
+                                                    <div class="card__content">
+                                                    <p>{{name}}</p>
+                                                    {{#if revision_date}}
+                                                        <span class="card__date">
+                                                            {{revision_date}}
+                                                        </span>
+                                                    {{/if}}
+                                                </div>
+                                            </div>
+                                            <div class="card__actions">
+                                                <a target="_blank" href="{{last (split file_url 'https://bisco-inc-b2b.mybigcommerce.com')}}" class="button pdf_link">{{lang 'products.pdf-format'}}</a>
+                                                {{#if archived}}
+                                                    <a href="javascript:void(0);" class="button archived">{{lang 'products.instructions-archive'}}</a>
+                                                {{/if}}
+                                            </div>
+                                        </div>
+                                    {{/if}}
+                                {{/each}}
+                            {{/JSONparse}}
+                        </div>
+                    {{/if}}          
+                {{/each}}
+
+
+                {{#each  gql.data.site.product.brand.metafields.edges}}
+                        {{#if node.key '==' "instructions"}}   
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/each}}
+                    
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "sds"}}                
+                        <div class="accordion__section">
+                            <div class="accordion__head">
+                                <p>{{lang "products.sds"}}</p>                        
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                            </div>                        
+                            <div class="accordion__body">
+                                <div class="awards">
+                    {{/if}}
+                {{/each}}
+
+
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "sds"}}  
+                        {{#JSONparse node.value}}            
+                            {{#each this}}
+                                <div class="card">
+                                    <div class="card__inner">
+                                        <img src="https://store-prgttqb2zi.mybigcommerce.com/content/ico-download.svg" alt="Download Icon" width="16" height="16">
+                                        <div class="card__content">
+                                            <p>{{name}}</p>
+                                            <span class="card__date">
+                                                {{language}}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="card__actions">
+                                        <a target="_blank" href="{{last (split file_url 'https://bisco-inc-b2b.mybigcommerce.com')}}" class="button">{{lang "products.pdf-format"}}</a>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        {{/JSONparse}}
+                    {{/if}}          
+                {{/each}}
+        
+                {{#each  gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "sds"}}                               
+                                </div>
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/each}}
+
+                {{#each metafields.edges}}
+                    {{#if node.key '==' "awards"}}
+                        <div class="accordion__section">
+                            <div class="accordion__head">
+                                <p>{{lang "products.awards"}}</p>                
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                            </div>            
+                            <div class="accordion__body">
+                                <div class="awards">
+                    {{/if}}
+                {{/each}}
+
+
+                {{#each metafields.edges}}
+                    {{#if node.key '==' "awards"}}                      
+                        {{#JSONparse node.value}}            
+                            {{#each this}}
+                                <div class="award">
+                                    <img src="{{last (split award_image 'https://bisco-inc-b2b.mybigcommerce.com')}}" alt="Logo Dental Advisor" width="137" height="46">
+                                    <p>{{award_name}}</p>
+                                </div>
+                            {{/each}}
+                        {{/JSONparse}}
+                    {{/if}}
+                {{/each}}
+
+
+                {{#each metafields.edges}}
+                    {{#if node.key '==' "awards"}}                       
+                                </div>
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/each}}
+
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "brochure"}}                
+                        <div class="accordion__section">
+                            <div class="accordion__head">
+                                <p>{{lang "products.brochure"}}</p>            
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                            </div>      
+                            <div class="accordion__body">
+                    {{/if}}
+                {{/each}}
+
+
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "brochure"}}  
+                        <div class="cards">
+                            {{#JSONparse node.value}}            
+                                {{#each this}}
+                                    <div class="card card--alt">
+                                        <figure class="card__image">
+                                            <img src="{{last (split image_url 'https://bisco-inc-b2b.mybigcommerce.com')}}" alt="{{name}}">
+                                        </figure>                        
+                                        <div class="card__inner-outer">
+                                            <div class="card__inner">
+                                                <img src="https://store-prgttqb2zi.mybigcommerce.com/content/ico-download.svg" alt="" width="16" height="16">
+                                                <div class="card__content">
+                                                    <p>{{name}}</p>                                
+                                                    <span class="card__date">
+                                                        Brochure
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="card__actions">
+                                                <a href="{{last (split file_url 'https://bisco-inc-b2b.mybigcommerce.com')}}" target="_blank" class="btn-alt">{{lang "products.pdf-format"}}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {{/each}}
+                            {{/JSONparse}}
+                        </div>
+                    {{/if}}          
+                {{/each}}
+
+
+                {{#each  gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "brochure"}}                               
+                            </div>
+                        </div>
+                    {{/if}}
+                {{/each}}
+            </div>
+        </div>    
+        </section>
+
+        {{#each gql.data.site.product.brand.metafields.edges}}
+            {{#if node.key '==' "faq"}}
+                <section class="section-primary" id="productView-faq">
+                    <div class="shell">
+                        <div class="section__bar">
+                            <div class="section__bar-content">
+                                <h2 class="section__label">{{lang "products.faq_eyebrow"}}</h2>
+                                <h2>{{{lang "products.faq_title"}}}</h2>
+                            </div>
+                            {{#each ../product.custom_fields}}
+                                {{#if name '==' "faq_header__text"}}
+                                    <div class="section__bar-content-info">
+                                        <p class="faq_header__text">
+                                            {{value}}   
+                                        </p>
+                                    </div>
+                                {{/if}}
+                            {{/each}}
+                        </div>
+                        <div class="section__content">
+            {{/if}}
+        {{/each}}
+            <div class="accordion-product js-accordion-product">
+                {{#each gql.data.site.product.brand.metafields.edges}}
+                    {{#if node.key '==' "faq"}}                              
+                        {{#JSONparse node.value}}
+                            {{#each this}}
+                                <div class="accordion__section">
+                                    <div class="accordion__head">
+                                        <p>{{question}}</p>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" fill="none" viewBox="0 0 16 10"><path fill="#231F20" d="M8 9.072.462 1.533 1.867.128 8 6.262 14.133.128l1.405 1.405L8 9.072Z"/></svg>
+                                    </div>
+                                    <div class="accordion__body">
+                                        <p>{{{answer}}}</p>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        {{/JSONparse}}
+            {{/if}}
+        {{/each}}
+        </div>        
+        {{#each gql.data.site.product.brand.metafields.edges}}
+                {{#if node.key '==' "faq"}}
+                            </div>
+                        </div>
+                    </section>
+            {{/if}}
+        {{/each}}
+    </article>
+
+     <!-- START SiteVibes Product Review Tag -->
+    <div id="sitevibes-product-reviews"></div>
+    <!-- END SiteVibes Product Review Tag -->
+    <div class="shell{{#any product.custom_fields name="citation" }} hasCitations{{/any}}">
+        {{#each product.custom_fields}}
+            {{#if name '==' "citation"}}
+                {{#contains value "[[INLINE]]"}}
+                    <span class="citation__append">
+                        {{last (split value "[[INLINE]]")}}
+                    </span>
+                {{else}}
+                    <p class="citation__item">{{value}}</p>
+                {{/contains}}
+            {{/if}}
+        {{/each}}
+    </div>
+
+    {{> components/products/tabs}}
+</div>
+
+<div id="previewModal" class="modal modal--large" data-reveal>
+    {{> components/common/modal/modal-close-btn }}
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-header-title"></div>
+    <div class="loadingOverlay"></div>
+</div>          
+{{> components/custom/modal }}
