@@ -7,3 +7,4 @@ node_modules/*
 Bisco*.zip
 .claude
 .workflow-logs/
+.mcp.json

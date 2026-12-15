@@ -72,8 +72,7 @@ $breakpoints: (
 // .optimizedCheckout-headingSecondary styles certain lower-level elements, such as descriptions of cart items.
 // -----------------------------------------------------------------------------
 
-.optimizedCheckout-headingPrimary,
-.optimizedCheckout-headingSecondary {
+.optimizedCheckout-headingPrimary {
     margin: 0px;
     font-size: 20px;
 	font-family: stencilFontFamily('gothic');
@@ -82,14 +81,13 @@ $breakpoints: (
     text-transform: uppercase;   
 }
 
-.checkout-form .optimizedCheckout-headingSecondary {
+.optimizedCheckout-headingSecondary {
     color: stencilColor("c-neutral-grey-dark");
     font-family: stencilFontFamily('gothic');
     font-weight: stencilFontWeight("optimizedCheckout-headingSecondary-font");
     padding-top: 0px;
     padding-bottom: 20px;
     font-size: 16px;
-    text-transform: inherit;
 }
 
 //
@@ -98,6 +96,44 @@ $breakpoints: (
 
 body {
     background-color: stencilColor("optimizedCheckout-body-backgroundColor");
+}
+
+.layout {
+    > div {
+        display: grid;
+        grid-template-columns: repeat(12 ,minmax(0,1fr));
+        gap: 10px;
+        @include breakpoint-down(tablet) {
+            row-gap: 60px;
+        }
+        > div:nth-of-type(1) {
+            grid-column: span 8 / span 8;
+            padding-right: 40px;
+            width: unset;
+
+            @include breakpoint-down(tablet) {
+                grid-column: span 12 / span 12;
+                padding-right: 0px;
+                padding-left: 0px;
+            }
+    
+            .checkout-steps {
+                padding-right: 0;
+            }
+        }
+        > div:nth-of-type(2) {
+            grid-column: span 4 / span 4;
+            @include breakpoint-down(tablet) {
+                grid-column: span 12 / span 12;
+                padding-right: 0px;
+                padding-left: 0px;
+            }
+            .layout-cart {
+                padding-left: 0;
+                width: unset;
+            }
+        }
+    }
 }
 
 .optimizedCheckout-overlay {
@@ -189,10 +225,6 @@ form > div.form-actions {
     color: stencilColor("optimizedCheckout-contentSecondary-color");
     font-family: stencilFontFamily("optimizedCheckout-contentSecondary-font"), Arial, Helvetica, sans-serif;
     font-weight: stencilFontWeight("optimizedCheckout-contentSecondary-font");
-
-    .special-savings-text{
-        color: stencilColor('c-red');
-    }
 }
 
 //
@@ -274,7 +306,7 @@ button {
     }
 
     @include breakpoint-down(tablet) {
-        &.button:not(#applyRedeemableButton) {
+        &.button {
             width: 100%;
         }
     }
@@ -1113,9 +1145,7 @@ $optimizedCheckout-input--error-boxShadow: 0 0 3px transparentize(stencilColor("
             font-size: 15px;
             font-style: normal;
             font-weight: 600;
-            line-height: 22.5px;
-            font-family: inherit;
-            text-transform: inherit;
+            line-height: 22.5px
         }
         .cart-priceItem-value {
             color: stencilColor("c-primary-blue-light");
@@ -1655,30 +1685,5 @@ body.has-activeModal .modal-body {
             height: 20px;
             width: 20px;
         }
-    }
-}
-
-.layout-main{
-    padding-right: 40px;
-    @include breakpoint-down(tablet) {
-        padding-right: 0;
-    }
-    .checkout-steps{
-        padding-right: 0;
-    }
-}
-.layout-cart{
-    padding-left: 0;
-}
-.checkout-step--payment .paymentProviderHeader-name{
-    font-size: 15px;
-    font-family: stencilFontFamily("optimizedCheckout-contentSecondary-font"), Arial, Helvetica, sans-serif;
-}
-.coupon-form .coupon-button{
-    @include breakpoint-down(tablet) {
-        border-radius: 4px;
-        border: 1px solid #ccc;
-        padding: 0;
-        flex: 0.5;
     }
 }
