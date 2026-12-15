@@ -100,44 +100,6 @@ body {
     background-color: stencilColor("optimizedCheckout-body-backgroundColor");
 }
 
-.layout {
-    > div {
-        display: grid;
-        grid-template-columns: repeat(12 ,minmax(0,1fr));
-        gap: 10px;
-        @include breakpoint-down(tablet) {
-            row-gap: 60px;
-        }
-        > div:nth-of-type(1) {
-            grid-column: span 8 / span 8;
-            padding-right: 40px;
-            width: unset;
-
-            @include breakpoint-down(tablet) {
-                grid-column: span 12 / span 12;
-                padding-right: 0px;
-                padding-left: 0px;
-            }
-    
-            .checkout-steps {
-                padding-right: 0;
-            }
-        }
-        > div:nth-of-type(2) {
-            grid-column: span 4 / span 4;
-            @include breakpoint-down(tablet) {
-                grid-column: span 12 / span 12;
-                padding-right: 0px;
-                padding-left: 0px;
-            }
-            .layout-cart {
-                padding-left: 0;
-                width: unset;
-            }
-        }
-    }
-}
-
 .optimizedCheckout-overlay {
     background-color: stencilColor("optimizedCheckout-body-backgroundColor");
     border-color: stencilColor("optimizedCheckout-step-borderColor");
@@ -1707,4 +1669,17 @@ body.has-activeModal .modal-body {
         padding: 0;
         flex: 0.5;
     }
+}
+
+.layout-main {
+    padding-right: 40px;
+    @include breakpoint-down(tablet) {
+        padding-right: 0;
+    }
+    .checkout-steps {
+        padding-right: 0;
+    }
+}
+.layout-cart {
+    padding-left: 0;
 }
